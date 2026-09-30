@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "about": "关于",
+    "skills": "技能",
+    "work": "作品",
+    "blog": "博客",
+    "contact": "联系",
+    "resume": "简历"
+  },
+  "hero": {
+    "badge": "有抱负的投资银行家与软件工程师",
+    "title_part1": "具备前瞻思维的",
+    "title_part2": "执行力。",
+    "desc": "你好，我是 <1>Meher Bhoyar</1> — 在 KL 大学保持着 <3>9.73 的 CGPA</3>，同时构建高吞吐量微服务、动态 React 界面和合乎道德的机器学习模型。",
+    "explore": "探索我的能力 ↗",
+    "connect": "开始对话",
+    "roles": "可供招聘"
+  },
+  "exp": {
+    "badge": "领导力",
+    "title": "经验与",
+    "title_gradient": "影响。"
+  },
+  "proj": {
+    "title": "我构建的一些项目",
+    "desc": "拖动或使用鼠标滚轮滚动 — 此行会横向移动。"
+  }
+}

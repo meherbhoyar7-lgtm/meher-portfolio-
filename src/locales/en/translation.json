@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "work": "Work",
+    "blog": "Blog",
+    "contact": "Contact",
+    "resume": "Resume"
+  },
+  "hero": {
+    "badge": "Aspiring Investment Banker & Software Engineer",
+    "title_part1": "Execution that",
+    "title_part2": "thinks ahead.",
+    "desc": "Hi, I'm <1>Meher Bhoyar</1> — maintaining a <3>9.73 CGPA</3> at KL University while building high-throughput microservices, dynamic react interfaces, and ethical machine learning models.",
+    "explore": "Explore Capabilities ↗",
+    "connect": "Start a Conversation",
+    "roles": "Available for Roles"
+  },
+  "exp": {
+    "badge": "Leadership",
+    "title": "Experience & ",
+    "title_gradient": "Impact."
+  },
+  "proj": {
+    "title": "A few things I've built",
+    "desc": "Drag, or scroll with your mouse wheel — this row moves sideways."
+  }
+}

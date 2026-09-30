@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "work": "Arbeit",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "resume": "Lebenslauf"
+  },
+  "hero": {
+    "badge": "Aufstrebender Investmentbanker & Softwareingenieur",
+    "title_part1": "Ausführung, die",
+    "title_part2": "vorausdenkt.",
+    "desc": "Hallo, ich bin <1>Meher Bhoyar</1> — ich halte einen <3>9.73 CGPA</3> an der KL University und entwickle gleichzeitig hochdurchsatzstarke Microservices, dynamische Interfaces und ethische Machine-Learning-Modelle.",
+    "explore": "Fähigkeiten entdecken ↗",
+    "connect": "Gespräch beginnen",
+    "roles": "Verfügbar für Rollen"
+  },
+  "exp": {
+    "badge": "Führung",
+    "title": "Erfahrung & ",
+    "title_gradient": "Wirkung."
+  },
+  "proj": {
+    "title": "Einige meiner Projekte",
+    "desc": "Ziehen oder scrollen Sie mit dem Mausrad — diese Zeile bewegt sich seitwärts."
+  }
+}

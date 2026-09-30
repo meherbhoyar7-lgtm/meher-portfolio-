@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "about": "Sobre mim",
+    "skills": "Habilidades",
+    "work": "Trabalhos",
+    "blog": "Blog",
+    "contact": "Contato",
+    "resume": "Currículo"
+  },
+  "hero": {
+    "badge": "Aspirante a Banqueiro de Investimento e Engenheiro de Software",
+    "title_part1": "Uma execução que",
+    "title_part2": "pensa no futuro.",
+    "desc": "Olá, eu sou <1>Meher Bhoyar</1> — mantendo um <3>CGPA de 9.73</3> na KL University enquanto construo microsserviços de alto rendimento, interfaces dinâmicas e modelos éticos de aprendizado de máquina.",
+    "explore": "Explorar Habilidades ↗",
+    "connect": "Iniciar uma conversa",
+    "roles": "Disponível para cargos"
+  },
+  "exp": {
+    "badge": "Liderança",
+    "title": "Experiência e ",
+    "title_gradient": "Impacto."
+  },
+  "proj": {
+    "title": "Algumas coisas que construí",
+    "desc": "Arraste ou role com a roda do mouse — esta linha se move lateralmente."
+  }
+}
