@@ -4,8 +4,8 @@
   "description": "Full-Stack Developer & ML Engineer Portfolio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#050507",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
   "icons": [
     {
       "src": "/favicon.svg",

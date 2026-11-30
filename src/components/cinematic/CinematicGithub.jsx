@@ -68,7 +68,7 @@ const CinematicGithub = () => {
           }
         }
       } catch {
-        // Keep defaults gracefully if network/rate limit blocks request
+        // Keep resilient defaults when offline or rate-limited
       }
     };
     load();
@@ -81,8 +81,9 @@ const CinematicGithub = () => {
     <section
       ref={ref}
       id="github"
+      data-surface="dark"
       className="cinematic-section"
-      style={{ background: 'var(--black-2)' }}
+      style={{ background: 'var(--navy)', color: 'var(--white)' }}
     >
       <div className="section-container">
         <div style={{
@@ -98,12 +99,13 @@ const CinematicGithub = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
           >
-            <span className="section-badge">
+            <span className="badge-dark">
               <span className="dot" />
               06 · Open Source {profile.live ? '· Live' : ''}
             </span>
-            <h2 className="display-lg">
-              GitHub <span className="text-gradient">Index.</span>
+            <h2 className="display-lg" style={{ color: 'var(--white)' }}>
+              GitHub{' '}
+              <span className="serif-italic text-gradient-light">Index.</span>
             </h2>
           </motion.div>
 
@@ -120,13 +122,12 @@ const CinematicGithub = () => {
           </MagneticButton>
         </div>
 
-        {/* Hairline Metrics Strip */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
           gap: '2rem',
-          borderTop: '1px solid var(--line)',
-          borderBottom: '1px solid var(--line)',
+          borderTop: '1px solid var(--line-dark)',
+          borderBottom: '1px solid var(--line-dark)',
           padding: '2.25rem 0',
           marginBottom: '3rem',
         }}>
@@ -151,7 +152,6 @@ const CinematicGithub = () => {
           ))}
         </div>
 
-        {/* Clean Repository Index Rows */}
         <div>
           {repos.map((repo, i) => (
             <motion.a
@@ -170,9 +170,8 @@ const CinematicGithub = () => {
                 gap: '1rem 2rem',
                 alignItems: 'baseline',
                 padding: '1.35rem 0',
-                borderBottom: '1px solid var(--line)',
+                borderBottom: '1px solid var(--line-dark)',
                 textDecoration: 'none',
-                transition: 'border-color 0.3s',
               }}
               className="projects-split-grid"
             >
@@ -182,7 +181,7 @@ const CinematicGithub = () => {
               <span style={{ color: 'var(--white-soft)', fontSize: '0.92rem' }}>
                 {repo.description}
               </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)', whiteSpace: 'nowrap' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#60a5fa', whiteSpace: 'nowrap' }}>
                 {repo.language} ↗
               </span>
             </motion.a>

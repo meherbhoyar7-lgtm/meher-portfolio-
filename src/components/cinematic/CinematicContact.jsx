@@ -42,12 +42,11 @@ const CinematicContact = () => {
     }
   };
 
-  // Minimalist underline-only editorial inputs (zero boxy form card!)
   const inputStyle = {
     width: '100%',
     background: 'transparent',
     border: 'none',
-    borderBottom: '1px solid var(--line-hover)',
+    borderBottom: '1px solid var(--line-dark-strong)',
     padding: '16px 0',
     color: 'var(--white)',
     fontFamily: 'var(--font-sans)',
@@ -61,13 +60,26 @@ const CinematicContact = () => {
       ref={ref}
       className="cinematic-section"
       id="contact"
+      data-surface="dark"
       style={{
-        background: 'var(--black)',
+        background: 'var(--navy-deep)',
+        color: 'var(--white)',
         position: 'relative',
         overflow: 'hidden',
         paddingBottom: 0,
       }}
     >
+      <div style={{
+        position: 'absolute',
+        bottom: '18%',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: 'min(90vw, 720px)',
+        height: '280px',
+        background: 'radial-gradient(ellipse at center, rgba(37,99,235,0.14) 0%, transparent 70%)',
+        pointerEvents: 'none',
+      }} />
+
       <div className="section-container" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{
           display: 'grid',
@@ -75,19 +87,18 @@ const CinematicContact = () => {
           gap: '4rem 5rem',
           alignItems: 'start',
         }}>
-          {/* Left Editorial Statement */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="section-badge">
+            <span className="badge-dark">
               <span className="dot" />
-              07 · Closing Scene
+              09 · Closing Scene
             </span>
-            <h2 className="display-lg" style={{ marginBottom: '1.5rem' }}>
+            <h2 className="display-lg" style={{ color: 'var(--white)', marginBottom: '1.5rem' }}>
               Let's build something{' '}
-              <span className="text-gradient">memorable.</span>
+              <span className="serif-italic text-gradient-light">memorable.</span>
             </h2>
             <p style={{
               color: 'var(--white-soft)',
@@ -96,7 +107,7 @@ const CinematicContact = () => {
               maxWidth: '420px',
               marginBottom: '2.25rem',
             }}>
-              Open to software engineering internships, machine learning research collaborations, and ambitious builds.
+              Open to software engineering internships, machine learning research collaborations, and ambitious digital builds.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '2.5rem' }}>
@@ -119,37 +130,50 @@ const CinematicContact = () => {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {[
-                { label: 'meherbhoyar7@gmail.com', href: 'mailto:meherbhoyar7@gmail.com' },
-                { label: 'github.com/meherbhoyar7-lgtm', href: 'https://github.com/meherbhoyar7-lgtm' },
-                { label: 'linkedin.com/in/meher-bhoyar', href: 'https://www.linkedin.com/in/meher-bhoyar-0947b0240/' },
-              ].map((link) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith('mailto') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  data-cursor="Open"
-                  whileHover={{ x: 6 }}
-                  style={{
-                    color: 'var(--white-soft)',
-                    textDecoration: 'none',
-                    fontSize: '0.94rem',
-                    fontFamily: 'var(--font-mono)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    width: 'fit-content',
-                  }}
-                >
-                  <span style={{ color: 'var(--accent-bright)' }}>→</span>
-                  {link.label}
-                </motion.a>
-              ))}
+              <motion.a
+                href="mailto:meherbhoyar7@gmail.com"
+                data-cursor="Email"
+                whileHover={{ x: 6 }}
+                style={{
+                  color: 'var(--white-soft)',
+                  textDecoration: 'none',
+                  fontSize: '0.94rem',
+                  fontFamily: 'var(--font-mono)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  width: 'fit-content',
+                }}
+              >
+                <span style={{ color: '#60a5fa' }}>→</span>
+                meherbhoyar7@gmail.com
+              </motion.a>
+
+              <motion.a
+                href="#profiles"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#profiles')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                data-cursor="Telemetry"
+                whileHover={{ x: 6 }}
+                style={{
+                  color: 'var(--white-soft)',
+                  textDecoration: 'none',
+                  fontSize: '0.94rem',
+                  fontFamily: 'var(--font-mono)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  width: 'fit-content',
+                }}
+              >
+                <span style={{ color: '#60a5fa' }}>↑</span>
+                Explore Live Coding & Identity Dashboard
+              </motion.a>
             </div>
           </motion.div>
 
-          {/* Right Unboxed Editorial Form */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 28 }}
@@ -163,8 +187,8 @@ const CinematicContact = () => {
               placeholder="Your Name"
               required
               style={inputStyle}
-              onFocus={(e) => (e.target.style.borderBottomColor = 'var(--accent-bright)')}
-              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-hover)')}
+              onFocus={(e) => (e.target.style.borderBottomColor = '#60a5fa')}
+              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-dark-strong)')}
             />
             <input
               type="email"
@@ -172,8 +196,8 @@ const CinematicContact = () => {
               placeholder="Your Email"
               required
               style={inputStyle}
-              onFocus={(e) => (e.target.style.borderBottomColor = 'var(--accent-bright)')}
-              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-hover)')}
+              onFocus={(e) => (e.target.style.borderBottomColor = '#60a5fa')}
+              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-dark-strong)')}
             />
             <textarea
               name="message"
@@ -181,8 +205,8 @@ const CinematicContact = () => {
               placeholder="Tell me about the project or opportunity…"
               required
               style={{ ...inputStyle, resize: 'vertical' }}
-              onFocus={(e) => (e.target.style.borderBottomColor = 'var(--accent-bright)')}
-              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-hover)')}
+              onFocus={(e) => (e.target.style.borderBottomColor = '#60a5fa')}
+              onBlur={(e) => (e.target.style.borderBottomColor = 'var(--line-dark-strong)')}
             />
 
             <div style={{ marginTop: '0.75rem' }}>
@@ -197,7 +221,7 @@ const CinematicContact = () => {
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                style={{ color: 'var(--accent-bright)', fontSize: '14px', margin: 0 }}
+                style={{ color: '#60a5fa', fontSize: '14px', margin: 0 }}
               >
                 {status}
               </motion.p>
@@ -206,10 +230,9 @@ const CinematicContact = () => {
         </div>
       </div>
 
-      {/* Footer */}
       <footer style={{
         marginTop: 'var(--section-pad)',
-        borderTop: '1px solid var(--line)',
+        borderTop: '1px solid var(--line-dark)',
         padding: '2rem 0',
       }}>
         <div
@@ -231,7 +254,7 @@ const CinematicContact = () => {
             data-cursor="Top"
             style={{
               background: 'none',
-              border: '1px solid var(--line)',
+              border: '1px solid var(--line-dark)',
               borderRadius: '100px',
               padding: '6px 14px',
               color: 'var(--white-soft)',
@@ -240,8 +263,8 @@ const CinematicContact = () => {
               cursor: 'pointer',
               transition: 'border-color 0.3s, color 0.3s',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--white)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--line)'; e.currentTarget.style.color = 'var(--white-soft)'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#60a5fa'; e.currentTarget.style.color = 'var(--white)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--line-dark)'; e.currentTarget.style.color = 'var(--white-soft)'; }}
           >
             Back to Top ↑
           </button>

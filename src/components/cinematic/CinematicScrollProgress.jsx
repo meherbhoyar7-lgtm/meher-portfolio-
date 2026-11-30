@@ -17,7 +17,7 @@ const CinematicScrollProgress = () => {
         left: 0,
         right: 0,
         height: '2px',
-        background: 'linear-gradient(90deg, var(--accent), #818cf8)',
+        background: 'linear-gradient(90deg, var(--blue), #6d5ce8)',
         transformOrigin: '0%',
         scaleX,
         zIndex: 9999,

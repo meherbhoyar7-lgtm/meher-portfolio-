@@ -47,7 +47,8 @@ const CinematicExperience = () => {
     <section
       className="cinematic-section"
       id="experience"
-      style={{ background: 'var(--black-2)' }}
+      data-surface="light"
+      style={{ background: 'var(--silver)', color: 'var(--ink)' }}
     >
       <div className="section-container">
         <motion.div
@@ -58,34 +59,33 @@ const CinematicExperience = () => {
           style={{ marginBottom: '4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}
         >
           <div>
-            <span className="section-badge">
+            <span className="badge-light">
               <span className="dot" />
               02 · Leadership
             </span>
-            <h2 className="display-lg">
-              Experience & <span className="text-gradient">Impact.</span>
+            <h2 className="display-lg" style={{ color: 'var(--ink)' }}>
+              Experience &{' '}
+              <span className="serif-italic text-gradient">Impact.</span>
             </h2>
           </div>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--white-muted)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--ink-muted)' }}>
             {EXPERIENCE[activeIndex].num} / 0{EXPERIENCE.length}
           </span>
         </motion.div>
 
         <div ref={containerRef} style={{ position: 'relative', paddingLeft: 'clamp(28px, 4vw, 52px)' }}>
-          {/* Static hairline spine */}
-          <div style={{ position: 'absolute', left: '6px', top: 0, bottom: 0, width: '1px', background: 'var(--line)' }} />
-          {/* Scroll-illuminated hairline spine */}
+          <div style={{ position: 'absolute', left: '6px', top: 0, bottom: 0, width: '1px', background: 'var(--line-light)' }} />
           <motion.div style={{
             position: 'absolute',
             left: '6px',
             top: 0,
-            width: '1px',
+            width: '1.5px',
             height: prefersReduced ? '100%' : lineHeight,
-            background: 'linear-gradient(to bottom, var(--accent-bright), var(--accent-blue))',
+            background: 'linear-gradient(to bottom, var(--blue), var(--violet))',
             transformOrigin: 'top',
           }} />
 
-          <div style={{ borderTop: '1px solid var(--line)' }}>
+          <div style={{ borderTop: '1px solid var(--line-light)' }}>
             {EXPERIENCE.map((exp, i) => {
               const isActive = activeIndex === i;
               return (
@@ -100,14 +100,13 @@ const CinematicExperience = () => {
                   data-cursor="Timeline"
                   style={{
                     position: 'relative',
-                    borderBottom: '1px solid var(--line)',
+                    borderBottom: '1px solid var(--line-light)',
                     padding: 'clamp(1.75rem, 3.2vw, 2.5rem) 0',
-                    background: isActive ? 'linear-gradient(90deg, rgba(124,108,246,0.05), transparent 70%)' : 'transparent',
+                    background: isActive ? 'linear-gradient(90deg, rgba(37,99,235,0.06), transparent 70%)' : 'transparent',
                     paddingLeft: isActive ? '1rem' : '0',
                     transition: 'background 0.35s, padding-left 0.35s',
                   }}
                 >
-                  {/* Spine Node */}
                   <div style={{
                     position: 'absolute',
                     left: 'calc(-1 * clamp(28px, 4vw, 52px) + 1px)',
@@ -115,34 +114,35 @@ const CinematicExperience = () => {
                     width: '11px',
                     height: '11px',
                     borderRadius: '50%',
-                    background: isActive ? 'var(--accent-bright)' : 'var(--black-2)',
-                    border: `1.5px solid ${isActive ? 'var(--accent-bright)' : 'rgba(255,255,255,0.25)'}`,
-                    boxShadow: isActive ? '0 0 14px var(--accent-glow)' : 'none',
+                    background: isActive ? 'var(--blue)' : 'var(--silver)',
+                    border: `1.5px solid ${isActive ? 'var(--blue)' : 'rgba(12,19,36,0.3)'}`,
+                    boxShadow: isActive ? '0 0 12px rgba(37,99,235,0.35)' : 'none',
                     transition: 'all 0.3s',
                   }} />
 
-                  <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(200px, 1fr) minmax(240px, 1.3fr) auto',
-                    gap: '1.25rem 2rem',
-                    alignItems: 'baseline',
-                  }}
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'minmax(200px, 1fr) minmax(240px, 1.3fr) auto',
+                      gap: '1.25rem 2rem',
+                      alignItems: 'baseline',
+                    }}
                     className="projects-split-grid"
                   >
                     <div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: isActive ? 'var(--accent-bright)' : 'var(--white-muted)', marginBottom: '6px' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: isActive ? 'var(--blue)' : 'var(--ink-muted)', marginBottom: '6px' }}>
                         {exp.num} · {exp.company}
                       </div>
-                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.2rem, 2.2vw, 1.55rem)', color: 'var(--white)' }}>
+                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.2rem, 2.2vw, 1.55rem)', color: 'var(--ink)' }}>
                         {exp.role}
                       </h3>
                     </div>
 
-                    <p style={{ color: 'var(--white-soft)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ color: 'var(--ink-soft)', fontSize: '0.95rem', lineHeight: 1.7, margin: 0 }}>
                       {exp.desc}
                     </p>
 
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--white-muted)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-muted)', whiteSpace: 'nowrap' }}>
                       {exp.date}
                     </span>
                   </div>

@@ -22,9 +22,7 @@ const CinematicCursor = () => {
   useEffect(() => {
     if (!enabled) return;
     document.body.classList.add('has-custom-cursor');
-    return () => {
-      document.body.classList.remove('has-custom-cursor');
-    };
+    return () => document.body.classList.remove('has-custom-cursor');
   }, [enabled]);
 
   const onMouseMove = useCallback((e) => {
@@ -37,17 +35,11 @@ const CinematicCursor = () => {
 
   useEffect(() => {
     if (!enabled) return;
-
     const onLeave = () => setIsVisible(false);
     const onEnter = () => setIsVisible(true);
-
     const handleHoverIn = (e) => {
       const target = e.target.closest('a, button, [data-cursor]');
-      if (target) {
-        setHoverState(target.dataset.cursor || 'link');
-      } else {
-        setHoverState('default');
-      }
+      setHoverState(target ? target.dataset.cursor || 'link' : 'default');
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -66,9 +58,7 @@ const CinematicCursor = () => {
   if (!enabled) return null;
 
   const isHovering = hoverState !== 'default';
-  const size = isHovering ? (hoverState === 'link' ? 46 : 64) : 28;
-  const bg = isHovering ? 'rgba(124, 108, 246, 0.12)' : 'transparent';
-  const borderColor = isHovering ? 'rgba(155, 140, 255, 0.7)' : 'rgba(244, 244, 246, 0.28)';
+  const size = isHovering ? (hoverState === 'link' ? 44 : 62) : 26;
 
   return (
     <>
@@ -78,8 +68,8 @@ const CinematicCursor = () => {
           top: 0,
           left: 0,
           borderRadius: '50%',
-          border: `1px solid ${borderColor}`,
-          background: bg,
+          border: isHovering ? '1.5px solid #2563eb' : '1px solid rgba(148, 163, 184, 0.7)',
+          background: isHovering ? 'rgba(37, 99, 235, 0.14)' : 'transparent',
           backdropFilter: isHovering ? 'blur(4px)' : 'none',
           pointerEvents: 'none',
           zIndex: 100000,
@@ -107,7 +97,7 @@ const CinematicCursor = () => {
               fontWeight: 700,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#ffffff',
+              color: '#2563eb',
               fontFamily: 'var(--font-mono)',
             }}
           >
@@ -124,7 +114,8 @@ const CinematicCursor = () => {
           width: 5,
           height: 5,
           borderRadius: '50%',
-          background: 'var(--white)',
+          background: '#ffffff',
+          mixBlendMode: 'difference',
           pointerEvents: 'none',
           zIndex: 100001,
           x: dotX,

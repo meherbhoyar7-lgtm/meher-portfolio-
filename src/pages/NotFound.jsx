@@ -7,24 +7,27 @@ import MagneticButton from '../components/cinematic/MagneticButton';
 const NotFound = () => {
   return (
     <PageWrapper>
-      <div style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '120px 24px 60px',
-        position: 'relative',
-        overflow: 'hidden',
-        textAlign: 'center',
-        background: 'var(--black)',
-      }}>
+      <div
+        data-surface="dark"
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '120px 24px 60px',
+          position: 'relative',
+          overflow: 'hidden',
+          textAlign: 'center',
+          background: 'var(--navy)',
+        }}
+      >
         <div style={{
           position: 'absolute',
           width: '480px',
           height: '480px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(124,108,246,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(37,99,235,0.16) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
@@ -44,7 +47,7 @@ const NotFound = () => {
           </h1>
 
           <h2 className="display-md" style={{ color: 'var(--white)', marginBottom: '1rem' }}>
-            Page Outside the Orbit
+            Route Not Found
           </h2>
 
           <p style={{ color: 'var(--white-soft)', fontSize: '1rem', lineHeight: 1.7, marginBottom: '2.25rem' }}>

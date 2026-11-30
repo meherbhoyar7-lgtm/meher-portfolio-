@@ -47,8 +47,9 @@ const CinematicAbout = () => {
     <section
       ref={sectionRef}
       id={isMobile ? 'about' : 'pillars'}
+      data-surface="light"
       className="cinematic-section"
-      style={{ background: 'var(--black)', paddingTop: isMobile ? 'var(--section-pad)' : '3rem' }}
+      style={{ background: 'var(--ivory)', color: 'var(--ink)' }}
     >
       <div className="section-container">
         {isMobile && (
@@ -58,60 +59,62 @@ const CinematicAbout = () => {
             transition={{ duration: 0.7 }}
             style={{ marginBottom: '3.5rem' }}
           >
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent-bright)', marginBottom: '1rem' }}>
-              01 — Identity
-            </div>
-            <h2 className="display-lg" style={{ marginBottom: '1.25rem' }}>
-              Driven by curiosity. <span style={{ color: 'var(--white-muted)' }}>Built for scale.</span>
+            <span className="badge-light">
+              <span className="dot" />
+              01 · Identity
+            </span>
+            <h2 className="display-lg" style={{ color: 'var(--ink)', marginBottom: '1.25rem' }}>
+              Driven by curiosity.{' '}
+              <span className="serif-italic text-gradient">Built for scale.</span>
             </h2>
-            <p style={{ color: 'var(--white-soft)', fontSize: '0.98rem', lineHeight: 1.75, marginBottom: '1rem' }}>
-              Maintaining a <strong style={{ color: 'var(--white)' }}>9.73 CGPA</strong> in B.Tech CSE (Honors) at KL University, uniting reactive systems engineering and fair ML with leadership as a Google Student Ambassador and IIT Bombay E-Cell Campus Ambassador.
+            <p style={{ color: 'var(--ink-soft)', fontSize: '0.98rem', lineHeight: 1.75, marginBottom: '1rem' }}>
+              Maintaining a <strong style={{ color: 'var(--ink)' }}>9.73 CGPA</strong> in B.Tech CSE (Honors) at KL University, uniting reactive systems engineering and fair ML with leadership as a Google Student Ambassador and IIT Bombay E-Cell Campus Ambassador.
             </p>
-            <p style={{ color: 'var(--white-muted)', fontSize: '0.9rem', fontStyle: 'italic' }}>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem', fontStyle: 'italic' }}>
               "Difficulties are part of life, facing them is the art of life."
             </p>
           </motion.div>
         )}
 
-        {/* Editorial Section Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--white-muted)' }}>
-            Architectural Disciplines
+          <span className="badge-light" style={{ marginBottom: 0 }}>
+            <span className="dot" />
+            Core Disciplines
           </span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--blue)' }}>
             01 — 03
           </span>
         </div>
 
-        {/* Hairline Architectural Ledger Rows (Zero Rounded Card Boxes) */}
-        <div style={{ borderTop: '1px solid var(--line)', marginBottom: '4.5rem' }}>
+        <div style={{ borderTop: '1px solid var(--line-light)', marginBottom: '4.5rem' }}>
           {FOCUS_AREAS.map((area, i) => {
             const isHovered = hoveredRow === area.num;
             return (
               <motion.div
                 key={area.num}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 22 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 onMouseEnter={() => setHoveredRow(area.num)}
                 onMouseLeave={() => setHoveredRow(null)}
-                data-cursor="Explore"
+                data-cursor="Focus"
                 style={{
-                  borderBottom: '1px solid var(--line)',
+                  borderBottom: '1px solid var(--line-light)',
                   padding: 'clamp(1.5rem, 3vw, 2.4rem) 0',
                   display: 'grid',
                   gridTemplateColumns: 'minmax(48px, 80px) minmax(200px, 1fr) minmax(240px, 1.4fr)',
                   gap: '1.5rem',
                   alignItems: 'baseline',
-                  background: isHovered ? 'linear-gradient(90deg, rgba(124,108,246,0.06), transparent 75%)' : 'transparent',
+                  background: isHovered ? 'linear-gradient(90deg, rgba(37,99,235,0.06), transparent 75%)' : 'transparent',
                   paddingLeft: isHovered ? '1rem' : '0',
                   transition: 'all 0.35s var(--ease-out-expo)',
                 }}
+                className="projects-split-grid"
               >
                 <span style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '12px',
-                  color: isHovered ? 'var(--accent-bright)' : 'var(--white-muted)',
+                  color: isHovered ? 'var(--blue)' : 'var(--ink-muted)',
                   transition: 'color 0.3s',
                 }}>
                   {area.num}
@@ -120,17 +123,17 @@ const CinematicAbout = () => {
                 <h3 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
-                  color: 'var(--white)',
+                  color: 'var(--ink)',
                   fontWeight: 700,
                 }}>
                   {area.title}
                 </h3>
 
                 <div>
-                  <p style={{ color: 'var(--white-soft)', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '0.5rem' }}>
+                  <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '0.5rem' }}>
                     {area.desc}
                   </p>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)', letterSpacing: '0.04em' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--blue)', letterSpacing: '0.04em' }}>
                     {area.stack}
                   </span>
                 </div>
@@ -139,7 +142,6 @@ const CinematicAbout = () => {
           })}
         </div>
 
-        {/* Clean Typographic Metrics Bar */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
@@ -151,14 +153,14 @@ const CinematicAbout = () => {
               key={item.label}
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.25 + i * 0.06 }}
-              style={{ borderLeft: '1px solid var(--line)', paddingLeft: '1.25rem' }}
+              transition={{ duration: 0.6, delay: 0.22 + i * 0.06 }}
+              style={{ borderLeft: '1.5px solid var(--line-light-strong)', paddingLeft: '1.25rem' }}
             >
               <div style={{
                 fontFamily: 'var(--font-display)',
                 fontWeight: 800,
                 fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
-                color: 'var(--white)',
+                color: 'var(--ink)',
                 lineHeight: 1,
                 marginBottom: '6px',
               }}>
@@ -169,7 +171,7 @@ const CinematicAbout = () => {
                 fontSize: '11px',
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                color: 'var(--white-muted)',
+                color: 'var(--ink-muted)',
               }}>
                 {item.label}
               </div>

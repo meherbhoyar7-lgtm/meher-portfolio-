@@ -37,7 +37,8 @@ const CinematicAchievements = () => {
       ref={ref}
       className="cinematic-section"
       id="achievements"
-      style={{ background: 'var(--black)' }}
+      data-surface="light"
+      style={{ background: 'var(--light-grey)', color: 'var(--ink)' }}
     >
       <div className="section-container">
         <motion.div
@@ -47,25 +48,25 @@ const CinematicAchievements = () => {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: '3.5rem' }}
         >
-          <span className="section-badge">
+          <span className="badge-light">
             <span className="dot" />
             05 · Recognition
           </span>
-          <h2 className="display-lg">
-            Hackathons & <span className="text-gradient">Milestones.</span>
+          <h2 className="display-lg" style={{ color: 'var(--ink)' }}>
+            Hackathons &{' '}
+            <span className="serif-italic text-gradient">Milestones.</span>
           </h2>
         </motion.div>
 
-        {/* Editorial Headline Milestones (Unboxed) */}
-        <div style={{ borderTop: '1px solid var(--line)', marginBottom: '4rem' }}>
+        <div style={{ borderTop: '1px solid var(--line-light)', marginBottom: '4rem' }}>
           {HACKATHONS.map((item, i) => (
             <motion.div
               key={item.num}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 22 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                borderBottom: '1px solid var(--line)',
+                borderBottom: '1px solid var(--line-light)',
                 padding: 'clamp(1.75rem, 3.5vw, 2.75rem) 0',
                 display: 'grid',
                 gridTemplateColumns: 'minmax(120px, 0.35fr) minmax(260px, 1fr) minmax(240px, 0.85fr)',
@@ -74,29 +75,29 @@ const CinematicAchievements = () => {
               }}
               className="projects-split-grid"
             >
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-bright)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--blue)' }}>
                 {item.num} · {item.tag}
               </span>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.8vw, 2.1rem)', color: 'var(--white)', lineHeight: 1.15 }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.8vw, 2.1rem)', color: 'var(--ink)', lineHeight: 1.15 }}>
                 {item.title}
               </h3>
-              <p style={{ color: 'var(--white-soft)', fontSize: '0.96rem', lineHeight: 1.7, margin: 0 }}>
+              <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', lineHeight: 1.7, margin: 0 }}>
                 {item.desc}
               </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Minimalist Two-Column Certifications Ledger */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(220px, 0.7fr) 1.3fr',
-          gap: '2.5rem',
-          alignItems: 'start',
-        }}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(220px, 0.7fr) 1.3fr',
+            gap: '2.5rem',
+            alignItems: 'start',
+          }}
           className="projects-split-grid"
         >
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--white-muted)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-muted)' }}>
             Technical Certifications & Workshops
           </div>
 
@@ -112,12 +113,12 @@ const CinematicAchievements = () => {
                   alignItems: 'baseline',
                   gap: '14px',
                   paddingBottom: '0.9rem',
-                  borderBottom: '1px solid var(--line)',
-                  color: 'var(--white-soft)',
+                  borderBottom: '1px solid var(--line-light)',
+                  color: 'var(--ink-soft)',
                   fontSize: '0.98rem',
                 }}
               >
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--blue)' }}>
                   0{i + 1}
                 </span>
                 <span>{cert}</span>

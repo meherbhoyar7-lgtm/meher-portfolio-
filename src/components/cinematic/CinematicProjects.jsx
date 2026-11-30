@@ -25,7 +25,6 @@ const PROJECTS = [
     tags: ['React', 'Spring Boot', 'Python', 'Node.js'],
     link: 'https://github.com/meherbhoyar7-lgtm',
     thumbnail: '/thumbnails/analytics-dashboard.svg',
-    accent: '#7c6cf6',
   },
   {
     id: 2,
@@ -42,7 +41,6 @@ const PROJECTS = [
     tags: ['Python', 'Scikit-learn', 'Pandas'],
     link: 'https://github.com/meherbhoyar7-lgtm',
     thumbnail: '/thumbnails/creditfairml.svg',
-    accent: '#60a5fa',
   },
   {
     id: 3,
@@ -59,7 +57,6 @@ const PROJECTS = [
     tags: ['Python', 'Scikit-learn', 'Pandas'],
     link: 'https://github.com/meherbhoyar7-lgtm',
     thumbnail: '/thumbnails/placement-prediction.svg',
-    accent: '#9b8cff',
   },
   {
     id: 4,
@@ -76,7 +73,6 @@ const PROJECTS = [
     tags: ['React', 'Node.js', 'CSS'],
     link: 'https://github.com/meherbhoyar7-lgtm',
     thumbnail: '/thumbnails/spotify-clone.svg',
-    accent: '#818cf8',
   },
   {
     id: 5,
@@ -93,7 +89,6 @@ const PROJECTS = [
     tags: ['Python', 'Scikit-learn', 'Pandas'],
     link: 'https://github.com/meherbhoyar7-lgtm',
     thumbnail: '/thumbnails/fraud-churn.svg',
-    accent: '#a78bfa',
   },
 ];
 
@@ -108,7 +103,7 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: py * -8, ry: px * 10 });
+    setTilt({ rx: py * -7, ry: px * 9 });
   };
 
   return (
@@ -118,7 +113,7 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
       animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
       transition={{ type: 'spring', stiffness: 200, damping: 22 }}
       style={{
-        width: 'min(48vw, 560px)',
+        width: 'min(46vw, 540px)',
         flexShrink: 0,
         transformPerspective: 1200,
         display: 'flex',
@@ -126,7 +121,6 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
         gap: '1.25rem',
       }}
     >
-      {/* Thumbnail Window */}
       <div
         onClick={() => onInspect(project)}
         data-cursor="Inspect"
@@ -135,10 +129,10 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
           aspectRatio: '16 / 9.5',
           overflow: 'hidden',
           borderRadius: '14px',
-          border: '1px solid var(--line-hover)',
-          background: '#08080c',
+          border: '1px solid var(--line-light-strong)',
+          background: '#0a1020',
           cursor: 'pointer',
-          boxShadow: '0 24px 60px rgba(0,0,0,0.55)',
+          boxShadow: '0 24px 55px rgba(12, 19, 36, 0.16)',
         }}
       >
         <img
@@ -161,30 +155,28 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
           left: '14px',
           fontFamily: 'var(--font-mono)',
           fontSize: '11px',
-          color: '#fff',
-          background: 'rgba(5,5,7,0.72)',
+          color: '#ffffff',
+          background: 'rgba(10, 16, 32, 0.78)',
           backdropFilter: 'blur(8px)',
           padding: '4px 10px',
           borderRadius: '100px',
-          border: '1px solid var(--line)',
         }}>
           {project.num} · {project.category}
         </span>
       </div>
 
-      {/* Open Editorial Metadata (Unboxed) */}
       <div>
-        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--white)', marginBottom: '0.5rem' }}>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--ink)', marginBottom: '0.45rem' }}>
           {project.title}
         </h3>
-        <p style={{ color: 'var(--white-soft)', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '1rem' }}>
+        <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '1rem' }}>
           {project.desc}
         </p>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--line)', paddingTop: '0.85rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--line-light)', paddingTop: '0.85rem' }}>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             {project.tags.map((tag) => (
-              <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--white-muted)' }}>
+              <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-muted)' }}>
                 {tag}
               </span>
             ))}
@@ -197,7 +189,7 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
               style={{
                 background: 'none',
                 border: 'none',
-                color: 'var(--white)',
+                color: 'var(--ink)',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -210,7 +202,7 @@ const ProjectPerspectiveCard = ({ project, onInspect }) => {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="GitHub"
-              style={{ color: 'var(--accent-bright)', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}
+              style={{ color: 'var(--blue)', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}
             >
               GitHub →
             </a>
@@ -246,8 +238,8 @@ const ProjectInspectorModal = ({ project, onClose }) => {
         position: 'fixed',
         inset: 0,
         zIndex: 9000,
-        background: 'rgba(5,5,7,0.88)',
-        backdropFilter: 'blur(14px)',
+        background: 'rgba(10, 16, 32, 0.72)',
+        backdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -265,13 +257,14 @@ const ProjectInspectorModal = ({ project, onClose }) => {
           maxWidth: '760px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          background: 'var(--black-2)',
-          border: '1px solid var(--line-hover)',
+          background: 'var(--offwhite)',
+          color: 'var(--ink)',
+          border: '1px solid var(--line-light-strong)',
           borderRadius: '20px',
-          boxShadow: '0 40px 100px rgba(0,0,0,0.8)',
+          boxShadow: '0 40px 100px rgba(10, 16, 32, 0.35)',
         }}
       >
-        <div style={{ position: 'relative', aspectRatio: '16 / 8.5', background: '#08080c', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', aspectRatio: '16 / 8.5', background: '#0a1020', overflow: 'hidden' }}>
           <img
             src={project.thumbnail}
             alt={project.title}
@@ -288,9 +281,9 @@ const ProjectInspectorModal = ({ project, onClose }) => {
               width: '38px',
               height: '38px',
               borderRadius: '50%',
-              background: 'rgba(5,5,7,0.78)',
-              border: '1px solid var(--line-hover)',
-              color: 'var(--white)',
+              background: 'rgba(246, 243, 236, 0.9)',
+              border: '1px solid var(--line-light)',
+              color: 'var(--ink)',
               fontSize: '18px',
               cursor: 'pointer',
             }}
@@ -300,33 +293,33 @@ const ProjectInspectorModal = ({ project, onClose }) => {
         </div>
 
         <div style={{ padding: 'clamp(22px, 4vw, 34px)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--blue)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
             {project.num} · {project.category}
           </div>
-          <h3 className="display-md" style={{ color: 'var(--white)', marginBottom: '1rem' }}>
+          <h3 className="display-md" style={{ color: 'var(--ink)', marginBottom: '1rem' }}>
             {project.title}
           </h3>
-          <p style={{ color: 'var(--white-soft)', fontSize: '0.96rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
+          <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
             {project.architecture}
           </p>
           <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '1.5rem' }}>
             {project.highlights.map((h) => (
-              <li key={h} style={{ display: 'flex', gap: '10px', color: 'var(--white-soft)', fontSize: '0.93rem' }}>
-                <span style={{ color: 'var(--accent-bright)' }}>▹</span>
+              <li key={h} style={{ display: 'flex', gap: '10px', color: 'var(--ink-soft)', fontSize: '0.93rem' }}>
+                <span style={{ color: 'var(--blue)' }}>▹</span>
                 <span>{h}</span>
               </li>
             ))}
           </ul>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderTop: '1px solid var(--line)', paddingTop: '1.25rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', borderTop: '1px solid var(--line-light)', paddingTop: '1.25rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {project.tags.map((tag) => (
-                <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--white-muted)' }}>
+                <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--ink-muted)' }}>
                   #{tag}
                 </span>
               ))}
             </div>
             <MagneticButton strength={0.2}>
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-primary" data-cursor="GitHub">
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-navy" data-cursor="GitHub">
                 View on GitHub ↗
               </a>
             </MagneticButton>
@@ -375,21 +368,20 @@ const CinematicProjects = () => {
     offset: ['start start', 'end end'],
   });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28 });
-
   const trackX = useTransform(smoothProgress, [0.05, 0.95], [0, -maxShiftPx]);
 
-  // Mobile fallback: clean vertical layout
   if (isMobile || prefersReduced || filteredProjects.length <= 2) {
     return (
-      <section ref={stageRef} className="cinematic-section" id="work" style={{ background: 'var(--black-2)' }}>
+      <section ref={stageRef} className="cinematic-section" id="work" data-surface="light" style={{ background: 'var(--ivory)', color: 'var(--ink)' }}>
         <div className="section-container">
           <div style={{ marginBottom: '2.5rem' }}>
-            <span className="section-badge">
+            <span className="badge-light">
               <span className="dot" />
               04 · Selected Work
             </span>
-            <h2 className="display-lg" style={{ marginBottom: '1rem' }}>
-              Featured <span className="text-gradient">Projects.</span>
+            <h2 className="display-lg" style={{ color: 'var(--ink)', marginBottom: '1rem' }}>
+              Featured{' '}
+              <span className="serif-italic text-gradient">Projects.</span>
             </h2>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '1.5rem' }}>
               {ALL_TAGS.map((tag) => (
@@ -399,8 +391,8 @@ const CinematicProjects = () => {
                   style={{
                     background: 'none',
                     border: 'none',
-                    borderBottom: activeTag === tag ? '1px solid var(--accent-bright)' : '1px solid transparent',
-                    color: activeTag === tag ? 'var(--white)' : 'var(--white-muted)',
+                    borderBottom: activeTag === tag ? '1.5px solid var(--blue)' : '1.5px solid transparent',
+                    color: activeTag === tag ? 'var(--ink)' : 'var(--ink-muted)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '12px',
                     padding: '4px 0',
@@ -418,20 +410,20 @@ const CinematicProjects = () => {
               <div key={project.id} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div
                   onClick={() => setModalProject(project)}
-                  style={{ aspectRatio: '16 / 9.5', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--line)', cursor: 'pointer' }}
+                  style={{ aspectRatio: '16 / 9.5', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--line-light)', cursor: 'pointer', background: '#0a1020' }}
                 >
                   <img src={project.thumbnail} alt={project.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--blue)' }}>
                   {project.num} · {project.category}
                 </span>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--white)' }}>{project.title}</h3>
-                <p style={{ color: 'var(--white-soft)', fontSize: '0.92rem', lineHeight: 1.65 }}>{project.desc}</p>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--ink)' }}>{project.title}</h3>
+                <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', lineHeight: 1.65 }}>{project.desc}</p>
                 <div style={{ display: 'flex', gap: '16px' }}>
-                  <button onClick={() => setModalProject(project)} style={{ background: 'none', border: 'none', color: 'var(--white)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
+                  <button onClick={() => setModalProject(project)} style={{ background: 'none', border: 'none', color: 'var(--ink)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
                     Preview ↗
                   </button>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-bright)', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue)', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}>
                     GitHub →
                   </a>
                 </div>
@@ -447,15 +439,16 @@ const CinematicProjects = () => {
     );
   }
 
-  // Desktop: Pinned Horizontal Scroll-Driven 3D Gallery
   return (
     <section
       ref={stageRef}
       id="work"
+      data-surface="light"
       style={{
         position: 'relative',
         height: `${Math.max(220, filteredProjects.length * 56)}vh`,
-        background: 'var(--black-2)',
+        background: 'var(--ivory)',
+        color: 'var(--ink)',
       }}
     >
       <div style={{
@@ -468,20 +461,20 @@ const CinematicProjects = () => {
         justifyContent: 'center',
         paddingTop: '72px',
       }}>
-        {/* Sticky Header & Filters */}
-        <div className="section-container" style={{ width: '100%', marginBottom: '2.5rem' }}>
+        <div className="section-container" style={{ width: '100%', marginBottom: '2.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
             <div>
-              <span className="section-badge" style={{ marginBottom: '0.85rem' }}>
+              <span className="badge-light" style={{ marginBottom: '0.75rem' }}>
                 <span className="dot" />
                 04 · Selected Work
               </span>
-              <h2 className="display-lg">
-                Featured <span className="text-gradient">Projects.</span>
+              <h2 className="display-lg" style={{ color: 'var(--ink)' }}>
+                Featured{' '}
+                <span className="serif-italic text-gradient">Projects.</span>
               </h2>
             </div>
 
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', borderBottom: '1px solid var(--line)', paddingBottom: '0.6rem' }}>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', borderBottom: '1px solid var(--line-light)', paddingBottom: '0.6rem' }}>
               {ALL_TAGS.map((tag) => (
                 <button
                   key={tag}
@@ -490,8 +483,8 @@ const CinematicProjects = () => {
                   style={{
                     background: 'none',
                     border: 'none',
-                    borderBottom: activeTag === tag ? '1px solid var(--accent-bright)' : '1px solid transparent',
-                    color: activeTag === tag ? 'var(--white)' : 'var(--white-muted)',
+                    borderBottom: activeTag === tag ? '1.5px solid var(--blue)' : '1.5px solid transparent',
+                    color: activeTag === tag ? 'var(--ink)' : 'var(--ink-muted)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '12px',
                     padding: '4px 0',
@@ -506,7 +499,6 @@ const CinematicProjects = () => {
           </div>
         </div>
 
-        {/* Horizontal Scroll Track */}
         <div style={{ overflow: 'visible', paddingLeft: 'var(--side-pad)' }}>
           <motion.div
             ref={trackRef}
@@ -527,17 +519,16 @@ const CinematicProjects = () => {
           </motion.div>
         </div>
 
-        {/* Scroll Progress Rail for Gallery */}
         <div className="section-container" style={{ width: '100%', marginTop: '2.25rem' }}>
-          <div style={{ height: '1px', background: 'var(--line)', position: 'relative' }}>
+          <div style={{ height: '1.5px', background: 'var(--line-light)', position: 'relative' }}>
             <motion.div
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
-                height: '1px',
+                height: '1.5px',
                 width: '100%',
-                background: 'var(--accent-bright)',
+                background: 'var(--blue)',
                 transformOrigin: 'left',
                 scaleX: smoothProgress,
               }}

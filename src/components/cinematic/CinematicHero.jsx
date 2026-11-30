@@ -39,18 +39,22 @@ const CinematicHero = () => {
     restDelta: 0.001,
   });
 
-  // Scene 1: Opening Monumental Hero (0.0 -> 0.34)
+  // Scene 1 (Warm Ivory Opening) -> Scene 2 (Deep Navy Identity Stage) background transition
+  const stageBg = useTransform(smoothProgress, [0.22, 0.45], ['#f6f3ec', '#0a1020']);
+
+  // Scene 1 typography (Left half, leaves right clear for Meher's upper-body portrait)
   const heroOpacity = useTransform(smoothProgress, [0, 0.14, 0.34], [1, 1, 0]);
   const heroY = useTransform(smoothProgress, [0.12, 0.36], [0, -64]);
   const heroPointer = useTransform(smoothProgress, (v) => (v > 0.32 ? 'none' : 'auto'));
 
-  // Scene 2: Full-bleed Kinetic Editorial Narrative (NO box card!) (0.32 -> 0.88)
-  const storyOpacity = useTransform(smoothProgress, [0.30, 0.44, 0.72, 0.88], [0, 1, 1, 0]);
-  const storyY = useTransform(smoothProgress, [0.30, 0.44, 0.74, 0.90], [48, 0, 0, -40]);
-  const storyPointer = useTransform(smoothProgress, (v) => (v >= 0.34 && v <= 0.86 ? 'auto' : 'none'));
+  // Scene 2 typography (Right half on Deep Navy while Portrait turns smoothly Left)
+  const storyOpacity = useTransform(smoothProgress, [0.34, 0.48, 0.76, 0.90], [0, 1, 1, 0]);
+  const storyY = useTransform(smoothProgress, [0.34, 0.48, 0.78, 0.92], [44, 0, 0, -36]);
+  const storyPointer = useTransform(smoothProgress, (v) => (v >= 0.36 && v <= 0.88 ? 'auto' : 'none'));
 
-  // Scroll cue fades immediately on scroll
-  const scrollCueOpacity = useTransform(smoothProgress, [0, 0.1], [0.55, 0]);
+  // Subtle architectural background watermark scale/shift
+  const watermarkX = useTransform(smoothProgress, [0, 0.5], ['0%', '-12%']);
+  const scrollCueOpacity = useTransform(smoothProgress, [0, 0.1], [0.65, 0]);
 
   const scrollTo = (selector) => {
     document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
@@ -61,6 +65,7 @@ const CinematicHero = () => {
       <section
         ref={stageRef}
         id="top"
+        data-surface="light"
         style={{
           position: 'relative',
           minHeight: '100svh',
@@ -68,75 +73,71 @@ const CinematicHero = () => {
           flexDirection: 'column',
           justifyContent: 'flex-end',
           overflow: 'hidden',
-          background: 'var(--black)',
-          paddingBottom: '3.5rem',
+          background: 'var(--ivory)',
+          paddingBottom: '3.25rem',
         }}
       >
         <div style={{ position: 'absolute', inset: 0 }}>
           <PortraitScene scrollProgressRef={scrollProgressRef} />
         </div>
 
+        {/* Soft Ivory scrim at bottom for crisp typography without hiding upper body */}
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(to top, var(--black) 20%, rgba(5,5,7,0.68) 46%, transparent 72%)',
+          background: 'linear-gradient(to top, var(--ivory) 24%, rgba(246,243,236,0.78) 44%, transparent 66%)',
           pointerEvents: 'none',
           zIndex: 2,
         }} />
 
         <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 1.75 }}
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '10px',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-bright)',
-              marginBottom: '0.75rem',
-            }}
+            transition={{ duration: 0.65, delay: prefersReduced ? 0 : 1.7 }}
+            className="badge-light"
+            style={{ marginBottom: '0.85rem' }}
           >
+            <span className="dot" />
             KL University · 9.73 CGPA
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: prefersReduced ? 0 : 1.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: prefersReduced ? 0 : 1.85, ease: [0.16, 1, 0.3, 1] }}
             className="display-xl"
-            style={{ marginBottom: '0.85rem' }}
+            style={{ color: 'var(--ink)', marginBottom: '0.75rem' }}
           >
             MEHER{' '}
-            <span className="text-gradient">BHOYAR</span>
+            <span className="serif-italic text-gradient">Bhoyar</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 2.05 }}
+            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 2.0 }}
             style={{
-              color: 'var(--white-soft)',
+              color: 'var(--ink-soft)',
               fontSize: '0.94rem',
-              lineHeight: 1.65,
-              marginBottom: '1.5rem',
+              lineHeight: 1.6,
+              marginBottom: '1.35rem',
               maxWidth: '38ch',
             }}
           >
-            Software Engineer & ML Systems Builder crafting distributed architectures and interactive digital experiences.
+            Software Engineer & ML Builder crafting scalable microservices and ethical AI systems.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 2.2 }}
+            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 2.15 }}
             style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}
           >
-            <a href="#work" className="btn-primary" onClick={(e) => { e.preventDefault(); scrollTo('#work'); }}>
+            <a href="#work" className="btn-navy" onClick={(e) => { e.preventDefault(); scrollTo('#work'); }}>
               Selected Work ↗
             </a>
-            <a href="#contact" className="btn-ghost" onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}>
+            <a href="#contact" className="btn-outline-dark" onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}>
               Get in Touch
             </a>
           </motion.div>
@@ -149,13 +150,13 @@ const CinematicHero = () => {
     <section
       ref={stageRef}
       id="top"
+      data-surface="hero-transition"
       style={{
         position: 'relative',
-        height: '230vh',
-        background: 'var(--black)',
+        height: '235vh',
       }}
     >
-      {/* Anchor for #about scroll navigation right when Scene 2 reveals the editorial story */}
+      {/* Anchor for #about scroll navigation right when Scene 2 reveals Deep Navy Identity */}
       <div
         id="about"
         style={{
@@ -168,201 +169,199 @@ const CinematicHero = () => {
         }}
       />
 
-      <div
+      <motion.div
         style={{
           position: 'sticky',
           top: 0,
           height: '100vh',
           width: '100%',
           overflow: 'hidden',
+          backgroundColor: stageBg,
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'flex-end',
+          alignItems: 'center',
         }}
       >
-        {/* Centered Studio 3D Portrait Canvas */}
+        {/* Subtle studio architectural daylight wash */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(ellipse at 65% 38%, rgba(255,255,255,0.65) 0%, transparent 58%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }} />
+
+        {/* Quiet architectural watermark spanning background */}
+        <motion.div
+          style={{
+            position: 'absolute',
+            top: '22%',
+            left: '4%',
+            x: watermarkX,
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(7rem, 15vw, 15rem)',
+            fontWeight: 800,
+            letterSpacing: '-0.06em',
+            color: 'rgba(12, 19, 36, 0.032)',
+            whiteSpace: 'nowrap',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            zIndex: 1,
+          }}
+        >
+          ENGINEER · ML
+        </motion.div>
+
+        {/* 3D Upper-Body Portrait + Metallic Sculpture Canvas */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
           <PortraitScene scrollProgressRef={scrollProgressRef} />
         </div>
 
-        {/* Soft bottom gradient so lower editorial typography blends naturally */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '38vh',
-            background: 'linear-gradient(to top, var(--black) 18%, rgba(5,5,7,0.65) 58%, transparent 100%)',
-            pointerEvents: 'none',
-            zIndex: 4,
-          }}
-        />
-
-        {/* Scene 1: Editorial Studio Opening (Centered Portrait Above, Monumental Type Anchoring Lower Third) */}
+        {/* Scene 1: Editorial Left Composition on Warm Ivory */}
         <motion.div
           className="section-container"
           style={{
             position: 'relative',
             zIndex: 10,
             width: '100%',
-            paddingBottom: '4.5rem',
             opacity: heroOpacity,
             y: heroY,
             pointerEvents: heroPointer,
           }}
         >
-          {/* Flanking Studio Micro-Metadata (quiet editorial framing around center portrait) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: prefersReduced ? 0 : 1.75 }}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '1.25rem',
-              borderBottom: '1px solid var(--line)',
-              paddingBottom: '0.85rem',
-            }}
-          >
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--white-muted)',
-            }}>
-              Full-Stack · ML Engineering
-            </span>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-bright)',
-            }}>
-              KL University · 9.73 CGPA
-            </span>
-          </motion.div>
+          <div style={{ maxWidth: '520px' }}>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: prefersReduced ? 0 : 1.75, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="badge-light">
+                <span className="dot" />
+                KL University · 9.73 CGPA · Open to Roles
+              </span>
+            </motion.div>
 
-          {/* Lower Editorial Split: Monumental Name Left + Concise Intent & Magnetic CTAs Right */}
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '2rem',
-          }}>
-            <h1 className="display-xl" style={{ margin: 0 }}>
+            <h1 className="display-xl" style={{ color: 'var(--ink)', marginBottom: '1.35rem' }}>
               <div style={{ overflow: 'hidden', paddingBottom: '0.06em' }}>
                 <motion.span
                   initial={{ y: '105%' }}
                   animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, delay: prefersReduced ? 0 : 1.85, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.85, delay: prefersReduced ? 0 : 1.88, ease: [0.16, 1, 0.3, 1] }}
                   style={{ display: 'inline-block' }}
                 >
-                  MEHER{' '}
-                  <span className="text-gradient">BHOYAR</span>
+                  MEHER
+                </motion.span>
+              </div>
+              <div style={{ overflow: 'hidden', paddingBottom: '0.08em' }}>
+                <motion.span
+                  initial={{ y: '105%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.85, delay: prefersReduced ? 0 : 2.0, ease: [0.16, 1, 0.3, 1] }}
+                  className="serif-italic text-gradient"
+                  style={{ display: 'inline-block', paddingRight: '0.1em' }}
+                >
+                  Bhoyar
                 </motion.span>
               </div>
             </h1>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: prefersReduced ? 0 : 2.15, ease: [0.16, 1, 0.3, 1] }}
-              style={{ maxWidth: '380px' }}
+              transition={{ duration: 0.75, delay: prefersReduced ? 0 : 2.15, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                color: 'var(--ink-soft)',
+                fontSize: '1.08rem',
+                lineHeight: 1.7,
+                maxWidth: '42ch',
+                marginBottom: '2.15rem',
+              }}
             >
-              <p style={{
-                color: 'var(--white-soft)',
-                fontSize: '0.96rem',
-                lineHeight: 1.65,
-                marginBottom: '1.25rem',
-              }}>
-                Aspiring Investment Banker & Software Engineer crafting high-throughput microservices and ethical machine learning systems.
-              </p>
+              Aspiring Investment Banker & Software Engineer building high-throughput microservices, interactive interfaces, and ethical machine learning models.
+            </motion.p>
 
-              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <MagneticButton>
-                  <a
-                    href="#work"
-                    className="btn-primary"
-                    data-cursor="Explore"
-                    onClick={(e) => { e.preventDefault(); scrollTo('#work'); }}
-                  >
-                    Selected Work ↗
-                  </a>
-                </MagneticButton>
-                <MagneticButton>
-                  <a
-                    href="#contact"
-                    className="btn-ghost"
-                    data-cursor="Talk"
-                    onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}
-                  >
-                    Contact
-                  </a>
-                </MagneticButton>
-              </div>
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: prefersReduced ? 0 : 2.3, ease: [0.16, 1, 0.3, 1] }}
+              style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}
+            >
+              <MagneticButton>
+                <a
+                  href="#work"
+                  className="btn-navy"
+                  data-cursor="Explore"
+                  onClick={(e) => { e.preventDefault(); scrollTo('#work'); }}
+                >
+                  Selected Work ↗
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href="#contact"
+                  className="btn-outline-dark"
+                  data-cursor="Talk"
+                  onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}
+                >
+                  Start a Conversation
+                </a>
+              </MagneticButton>
             </motion.div>
           </div>
         </motion.div>
 
-        {/* Scene 2: Pure Unboxed Editorial Identity Narrative (Left side while Portrait turns gracefully Right) */}
+        {/* Scene 2: Deep Navy Identity Stage (Right-aligned while 3D Portrait turns gracefully Left) */}
         <motion.div
           className="section-container"
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
-            top: '50%',
-            transform: 'translateY(-50%)',
             zIndex: 10,
+            display: 'flex',
+            justifyContent: 'flex-end',
             opacity: storyOpacity,
             y: storyY,
             pointerEvents: storyPointer,
           }}
         >
-          <div style={{ maxWidth: '540px' }}>
+          <div style={{ maxWidth: '520px' }}>
             <div style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '11px',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: 'var(--accent-bright)',
-              marginBottom: '1.5rem',
+              color: '#60a5fa',
+              marginBottom: '1.25rem',
             }}>
-              01 — Identity & Philosophy
+              01 — Identity & Perspective
             </div>
 
-            <h2 className="display-lg" style={{ marginBottom: '2rem', lineHeight: 1.06 }}>
+            <h2 className="display-lg" style={{ color: 'var(--white)', marginBottom: '1.75rem', lineHeight: 1.06 }}>
               Driven by curiosity.{' '}
-              <span style={{ color: 'var(--white-muted)' }}>Built for scale.</span>
+              <span className="serif-italic text-gradient-light">Built for scale.</span>
             </h2>
 
             <p style={{
               color: 'var(--white-soft)',
-              fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+              fontSize: '1.05rem',
               lineHeight: 1.8,
-              marginBottom: '1.5rem',
+              marginBottom: '1.25rem',
             }}>
-              At KL University I maintain a <strong style={{ color: 'var(--white)', fontWeight: 600 }}>9.73 CGPA</strong> in B.Tech CSE (Honors), uniting reactive backend architecture, expressive web interfaces, and fairness-aware machine learning.
+              Maintaining a <strong style={{ color: 'var(--white)' }}>9.73 CGPA</strong> in B.Tech CSE (Honors) at KL University, I bridge resilient microservice engineering, responsive React interfaces, and fairness-aware ML pipelines.
             </p>
 
             <p style={{
               color: 'var(--white-soft)',
-              fontSize: 'clamp(0.95rem, 1.3vw, 1.05rem)',
+              fontSize: '0.98rem',
               lineHeight: 1.8,
-              marginBottom: '2.25rem',
+              marginBottom: '2rem',
             }}>
-              As a <strong style={{ color: 'var(--white)', fontWeight: 600 }}>Google Student Ambassador</strong> and <strong style={{ color: 'var(--white)', fontWeight: 600 }}>IIT Bombay E-Cell Campus Ambassador</strong>, I bring student leadership experience from serving as Head of Student Council to technical communities.
+              As a <strong style={{ color: 'var(--white)' }}>Google Student Ambassador</strong> and <strong style={{ color: 'var(--white)' }}>IIT Bombay E-Cell Campus Ambassador</strong>, I apply leadership built since serving as Head of Student Council.
             </p>
 
-            {/* Hairline editorial quote strip */}
             <div style={{
-              borderTop: '1px solid var(--line)',
-              paddingTop: '1.25rem',
+              borderTop: '1px solid var(--line-dark)',
+              paddingTop: '1.15rem',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -372,23 +371,22 @@ const CinematicHero = () => {
               <span style={{ color: 'var(--white-muted)', fontSize: '0.92rem', fontStyle: 'italic' }}>
                 "Difficulties are part of life, facing them is the art of life."
               </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-bright)' }}>
-                SIH '25 & '26 Cleared
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: '#60a5fa' }}>
+                SIH '25 & '26
               </span>
             </div>
           </div>
         </motion.div>
 
-        {/* Scroll Indicator */}
+        {/* Scroll Prompt */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: prefersReduced ? 0 : 2.5, duration: 0.8 }}
+          transition={{ delay: prefersReduced ? 0 : 2.5, duration: 0.7 }}
           style={{
             position: 'absolute',
-            bottom: '18px',
-            left: '50%',
-            transform: 'translateX(-50%)',
+            bottom: '24px',
+            left: 'var(--side-pad)',
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
@@ -400,21 +398,21 @@ const CinematicHero = () => {
           <span style={{
             fontFamily: 'var(--font-mono)',
             fontSize: '10px',
-            letterSpacing: '0.24em',
+            letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: 'var(--white-muted)',
+            color: 'var(--ink-muted)',
           }}>
-            Scroll
+            Scroll to explore
           </span>
           <motion.span
             animate={prefersReduced ? {} : { y: [0, 4, 0] }}
             transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-            style={{ color: 'var(--accent-bright)', fontSize: '12px' }}
+            style={{ color: 'var(--blue)', fontSize: '12px' }}
           >
             ↓
           </motion.span>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };

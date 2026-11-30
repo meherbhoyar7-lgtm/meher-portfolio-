@@ -36,26 +36,24 @@ const SKILLS_DATA = [
 
 const CATEGORIES = ['All', 'Languages', 'Frontend & 3D', 'Backend & APIs', 'Data & Cloud', 'AI & ML'];
 
-/* 3D Interactive Polyhedral Core driven by active skill selection */
-function SkillPolyhedron({ activeSeed, reducedMotion }) {
+function MetallicSkillSculpture({ activeSeed, reducedMotion }) {
   const outerRef = useRef();
-  const innerRef = useRef();
+  const coreRef = useRef();
 
   useFrame((state, delta) => {
     if (reducedMotion) return;
-    const speed = 0.22;
     if (outerRef.current) {
-      outerRef.current.rotation.y += delta * speed;
+      outerRef.current.rotation.y += delta * 0.24;
       outerRef.current.rotation.x = THREE.MathUtils.lerp(
         outerRef.current.rotation.x,
-        Math.sin(activeSeed * 0.9) * 0.55 + Math.sin(state.clock.elapsedTime * 0.4) * 0.15,
+        Math.sin(activeSeed * 0.85) * 0.55 + Math.sin(state.clock.elapsedTime * 0.4) * 0.14,
         0.04
       );
     }
-    if (innerRef.current) {
-      innerRef.current.rotation.y -= delta * speed * 1.3;
-      innerRef.current.rotation.z = THREE.MathUtils.lerp(
-        innerRef.current.rotation.z,
+    if (coreRef.current) {
+      coreRef.current.rotation.y -= delta * 0.35;
+      coreRef.current.rotation.z = THREE.MathUtils.lerp(
+        coreRef.current.rotation.z,
         Math.cos(activeSeed * 1.1) * 0.5,
         0.04
       );
@@ -65,12 +63,12 @@ function SkillPolyhedron({ activeSeed, reducedMotion }) {
   return (
     <group>
       <mesh ref={outerRef}>
-        <icosahedronGeometry args={[1.38, 1]} />
-        <meshBasicMaterial color="#7c6cf6" wireframe transparent opacity={0.34} />
+        <icosahedronGeometry args={[1.32, 1]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.2} wireframe />
       </mesh>
-      <mesh ref={innerRef}>
-        <octahedronGeometry args={[0.78, 0]} />
-        <meshBasicMaterial color="#f4f4f6" wireframe transparent opacity={0.22} />
+      <mesh ref={coreRef}>
+        <octahedronGeometry args={[0.72, 0]} />
+        <meshStandardMaterial color="#3b82f6" metalness={0.85} roughness={0.15} />
       </mesh>
     </group>
   );
@@ -101,14 +99,15 @@ const CinematicSkills = () => {
       ref={sectionRef}
       className="cinematic-section"
       id="skills"
-      style={{ background: 'var(--black)' }}
+      data-surface="dark"
+      style={{ background: 'var(--navy)', color: 'var(--white)' }}
     >
       {/* Kinetic scroll-reactive typography band */}
       <div style={{
         overflow: 'hidden',
         marginBottom: '4rem',
-        borderTop: '1px solid var(--line)',
-        borderBottom: '1px solid var(--line)',
+        borderTop: '1px solid var(--line-dark)',
+        borderBottom: '1px solid var(--line-dark)',
         padding: '1rem 0',
       }}>
         <motion.div
@@ -120,7 +119,7 @@ const CinematicSkills = () => {
             fontWeight: 700,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: 'rgba(244,244,246,0.2)',
+            color: 'rgba(247,247,250,0.22)',
           }}
         >
           JAVA · SPRING BOOT · PYTHON · FASTAPI · REACT · THREE.JS · SCIKIT-LEARN · PANDAS · POSTGRESQL · DOCKER · NODE.JS
@@ -135,15 +134,16 @@ const CinematicSkills = () => {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           style={{ marginBottom: '3rem' }}
         >
-          <span className="section-badge">
+          <span className="badge-dark">
             <span className="dot" />
             03 · Capabilities
           </span>
-          <h2 className="display-lg" style={{ marginBottom: '0.85rem' }}>
-            Spatial <span className="text-gradient">Stack.</span>
+          <h2 className="display-lg" style={{ color: 'var(--white)', marginBottom: '0.85rem' }}>
+            Spatial{' '}
+            <span className="serif-italic text-gradient-light">Stack.</span>
           </h2>
           <p style={{ color: 'var(--white-soft)', maxWidth: '540px', fontSize: '0.98rem', lineHeight: 1.7 }}>
-            Hover or select any capability to inspect its architecture context and real project usage.
+            Hover or select any capability to inspect its architecture role and real project usage.
           </p>
         </motion.div>
 
@@ -156,12 +156,12 @@ const CinematicSkills = () => {
             alignItems: 'start',
           }}
         >
-          {/* Left: 3D Polyhedral Core + Unboxed Live Context Readout */}
+          {/* Left: 3D Metallic Polyhedron Core + Live Context Readout */}
           <div style={{ position: 'sticky', top: '110px' }}>
             <div style={{
               height: '250px',
               position: 'relative',
-              borderBottom: '1px solid var(--line)',
+              borderBottom: '1px solid var(--line-dark)',
               marginBottom: '1.5rem',
               display: 'flex',
               alignItems: 'center',
@@ -169,16 +169,19 @@ const CinematicSkills = () => {
             }}>
               {webglOk ? (
                 <WebGLErrorBoundary fallback={
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-bright)' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#60a5fa' }}>
                     [{selectedSkill.cat}]
                   </div>
                 }>
                   <Canvas camera={{ position: [0, 0, 3.6], fov: 42 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-                    <SkillPolyhedron activeSeed={activeSeed} reducedMotion={!!prefersReduced} />
+                    <ambientLight intensity={0.65} />
+                    <directionalLight position={[4, 5, 4]} intensity={1.8} color="#ffffff" />
+                    <directionalLight position={[-4, -3, 2]} intensity={1.1} color="#3b82f6" />
+                    <MetallicSkillSculpture activeSeed={activeSeed} reducedMotion={!!prefersReduced} />
                   </Canvas>
                 </WebGLErrorBoundary>
               ) : (
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--accent-bright)' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#60a5fa' }}>
                   [{selectedSkill.cat}]
                 </div>
               )}
@@ -197,7 +200,7 @@ const CinematicSkills = () => {
                   fontSize: '11px',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  color: 'var(--accent-bright)',
+                  color: '#60a5fa',
                   marginBottom: '0.45rem',
                 }}>
                   {selectedSkill.cat}
@@ -221,7 +224,7 @@ const CinematicSkills = () => {
                         fontFamily: 'var(--font-mono)',
                         fontSize: '11px',
                         color: 'var(--white)',
-                        borderBottom: '1px solid var(--accent)',
+                        borderBottom: '1px solid var(--blue-bright)',
                         paddingBottom: '2px',
                       }}
                     >
@@ -233,9 +236,9 @@ const CinematicSkills = () => {
             </AnimatePresence>
           </div>
 
-          {/* Right: Editorial Filter Tabs + Hairline Interactive Typography Matrix */}
+          {/* Right: Editorial Filter Tabs + Hairline Matrix */}
           <div>
-            <div style={{ display: 'flex', gap: '16px', marginBottom: '2rem', flexWrap: 'wrap', borderBottom: '1px solid var(--line)', paddingBottom: '1rem' }}>
+            <div style={{ display: 'flex', gap: '16px', marginBottom: '2rem', flexWrap: 'wrap', borderBottom: '1px solid var(--line-dark)', paddingBottom: '1rem' }}>
               {CATEGORIES.map((cat) => {
                 const active = activeTab === cat;
                 return (
@@ -253,7 +256,7 @@ const CinematicSkills = () => {
                       letterSpacing: '0.04em',
                       cursor: 'pointer',
                       padding: '4px 0',
-                      borderBottom: active ? '1px solid var(--accent-bright)' : '1px solid transparent',
+                      borderBottom: active ? '1.5px solid #60a5fa' : '1.5px solid transparent',
                       transition: 'color 0.25s, border-color 0.25s',
                     }}
                   >
@@ -278,9 +281,9 @@ const CinematicSkills = () => {
                     style={{
                       width: '100%',
                       textAlign: 'left',
-                      background: isSelected ? 'linear-gradient(90deg, rgba(124,108,246,0.08), transparent)' : 'transparent',
+                      background: isSelected ? 'linear-gradient(90deg, rgba(59,130,246,0.12), transparent)' : 'transparent',
                       border: 'none',
-                      borderBottom: '1px solid var(--line)',
+                      borderBottom: '1px solid var(--line-dark)',
                       padding: '15px 12px',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -303,7 +306,7 @@ const CinematicSkills = () => {
                     <span style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '11px',
-                      color: isSelected ? 'var(--accent-bright)' : 'var(--white-muted)',
+                      color: isSelected ? '#60a5fa' : 'var(--white-muted)',
                     }}>
                       {skill.cat}
                     </span>

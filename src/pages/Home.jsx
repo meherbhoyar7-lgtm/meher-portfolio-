@@ -7,6 +7,8 @@ import CinematicSkills from '../components/cinematic/CinematicSkills';
 import CinematicProjects from '../components/cinematic/CinematicProjects';
 import CinematicAchievements from '../components/cinematic/CinematicAchievements';
 import CinematicGithub from '../components/cinematic/CinematicGithub';
+import SocialDashboard from '../components/dashboard/SocialDashboard';
+import CinematicBlog from '../components/cinematic/CinematicBlog';
 import CinematicContact from '../components/cinematic/CinematicContact';
 
 const Home = () => {
@@ -20,6 +22,8 @@ const Home = () => {
         <CinematicProjects />
         <CinematicAchievements />
         <CinematicGithub />
+        <SocialDashboard />
+        <CinematicBlog />
         <CinematicContact />
       </main>
     </PageWrapper>

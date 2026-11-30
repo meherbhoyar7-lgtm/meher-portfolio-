@@ -14,11 +14,11 @@ const ResumePage = () => {
       <div style={{
         minHeight: '100vh',
         paddingTop: '110px',
-        paddingBottom: '80px',
-        background: 'var(--black)',
-        position: 'relative',
+        paddingBottom: '88px',
+        background: 'var(--ivory)',
+        color: 'var(--ink)',
       }}>
-        <div className="section-container" style={{ maxWidth: '940px' }}>
+        <div className="section-container" style={{ maxWidth: '920px' }}>
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -32,11 +32,7 @@ const ResumePage = () => {
               marginBottom: '2rem',
             }}
           >
-            <Link
-              to="/"
-              data-cursor="Back"
-              style={{ color: 'var(--white-soft)', textDecoration: 'none', fontSize: '14px' }}
-            >
+            <Link to="/" data-cursor="Back" style={{ color: 'var(--ink-soft)', textDecoration: 'none', fontSize: '14px' }}>
               ← Back to Portfolio
             </Link>
 
@@ -46,7 +42,7 @@ const ResumePage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Meher_Bhoyar_Resume.pdf"
-                className="btn-primary"
+                className="btn-navy"
                 data-cursor="PDF"
               >
                 ↓ Download PDF
@@ -56,25 +52,25 @@ const ResumePage = () => {
 
           <motion.div
             id="resume-content"
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              background: 'var(--black-2)',
-              border: '1px solid var(--line)',
-              borderRadius: '24px',
+              background: 'var(--offwhite)',
+              border: '1px solid var(--line-light-strong)',
+              borderRadius: '20px',
               padding: 'clamp(24px, 5vw, 56px)',
+              boxShadow: '0 24px 60px rgba(12, 19, 36, 0.08)',
             }}
           >
-            {/* Header */}
-            <div style={{ textAlign: 'center', borderBottom: '1px solid var(--line)', paddingBottom: '2rem', marginBottom: '2.5rem' }}>
-              <h1 className="display-lg" style={{ color: 'var(--white)', marginBottom: '0.75rem' }}>
-                MEHER BHOYAR
+            <div style={{ textAlign: 'center', borderBottom: '1px solid var(--line-light)', paddingBottom: '2rem', marginBottom: '2.5rem' }}>
+              <h1 className="display-lg" style={{ color: 'var(--ink)', marginBottom: '0.75rem' }}>
+                MEHER <span className="serif-italic text-gradient">Bhoyar</span>
               </h1>
               <p style={{
-                color: 'var(--accent-bright)',
+                color: 'var(--blue)',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.9rem',
+                fontSize: '0.88rem',
                 display: 'flex',
                 justifyContent: 'center',
                 gap: '12px',
@@ -94,43 +90,43 @@ const ResumePage = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
               <section>
-                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-bright)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--blue)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Summary
                 </h2>
-                <p style={{ color: 'var(--white-soft)', lineHeight: 1.75, fontSize: '1rem' }}>
+                <p style={{ color: 'var(--ink-soft)', lineHeight: 1.75, fontSize: '1rem' }}>
                   Aspiring Investment Banker and Software Engineering student maintaining a 9.73 CGPA with a robust foundation in machine learning, full-stack web development, and algorithmic problem solving. Combines technical execution using modern frameworks (React, Vite, Python) with proven leadership abilities—ranging from serving as High School Head of Student Council to current roles as Google and IIT Bombay Campus Ambassador. Recognized for competitive technical aptitude with consecutive internal round clearances at the Smart India Hackathon (SIH).
                 </p>
               </section>
 
               <section>
-                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-bright)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--blue)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Education
                 </h2>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
-                  <h3 style={{ fontSize: '1.2rem', color: 'var(--white)' }}>KL University</h3>
-                  <span style={{ color: 'var(--white-muted)', fontSize: '0.9rem' }}>Vijayawada, India</span>
+                  <h3 style={{ fontSize: '1.2rem', color: 'var(--ink)' }}>KL University</h3>
+                  <span style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>Vijayawada, India</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
-                  <p style={{ color: 'var(--white-soft)', fontStyle: 'italic' }}>
+                  <p style={{ color: 'var(--ink-soft)', fontStyle: 'italic' }}>
                     B.Tech in Computer Science and Engineering (Honors in Experiential Learning)
                   </p>
-                  <span style={{ color: 'var(--accent-bright)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>CGPA: 9.73</span>
+                  <span style={{ color: 'var(--blue)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>CGPA: 9.73</span>
                 </div>
               </section>
 
               <section>
-                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-bright)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--blue)', marginBottom: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Skills
                 </h2>
-                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', color: 'var(--white-soft)', fontSize: '0.98rem' }}>
-                  <li><strong style={{ color: 'var(--white)' }}>Languages:</strong> Java, Python, C++, JavaScript, HTML, CSS, SQL</li>
-                  <li><strong style={{ color: 'var(--white)' }}>Frameworks & Tools:</strong> React, Vite, Tailwind CSS, Lucide-React, Git</li>
-                  <li><strong style={{ color: 'var(--white)' }}>Core Competencies:</strong> Machine Learning, Full-Stack Development, Data Structures & Algorithms</li>
+                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', color: 'var(--ink-soft)', fontSize: '0.98rem' }}>
+                  <li><strong style={{ color: 'var(--ink)' }}>Languages:</strong> Java, Python, C++, JavaScript, HTML, CSS, SQL</li>
+                  <li><strong style={{ color: 'var(--ink)' }}>Frameworks & Tools:</strong> React, Vite, Tailwind CSS, Lucide-React, Git</li>
+                  <li><strong style={{ color: 'var(--ink)' }}>Core Competencies:</strong> Machine Learning, Full-Stack Development, Data Structures & Algorithms</li>
                 </ul>
               </section>
 
               <section>
-                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-bright)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--blue)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Experience & Leadership
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
@@ -142,19 +138,19 @@ const ResumePage = () => {
                   ].map((exp) => (
                     <div key={exp.role}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
-                        <h3 style={{ fontSize: '1.08rem', color: 'var(--white)' }}>
-                          {exp.role} <span style={{ color: 'var(--white-muted)', fontWeight: 500 }}>| {exp.comp}</span>
+                        <h3 style={{ fontSize: '1.08rem', color: 'var(--ink)' }}>
+                          {exp.role} <span style={{ color: 'var(--ink-muted)', fontWeight: 500 }}>| {exp.comp}</span>
                         </h3>
-                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--white-muted)', fontSize: '0.85rem' }}>{exp.date}</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>{exp.date}</span>
                       </div>
-                      <p style={{ color: 'var(--white-soft)', fontSize: '0.96rem', marginTop: '4px', lineHeight: 1.65 }}>• {exp.desc}</p>
+                      <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', marginTop: '4px', lineHeight: 1.65 }}>• {exp.desc}</p>
                     </div>
                   ))}
                 </div>
               </section>
 
               <section>
-                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-bright)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--blue)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Projects
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
@@ -165,10 +161,10 @@ const ResumePage = () => {
                     { title: "Interactive Internship Portal & Meher's library", tech: 'Full-Stack, SQL, Java', desc: 'Built independent applications featuring secure user authentication (login/registration), complex data filtering systems, and structured resource management.' },
                   ].map((proj) => (
                     <div key={proj.title}>
-                      <h3 style={{ fontSize: '1.08rem', color: 'var(--white)' }}>
-                        {proj.title} <span style={{ color: 'var(--accent-bright)', fontWeight: 500 }}>| {proj.tech}</span>
+                      <h3 style={{ fontSize: '1.08rem', color: 'var(--ink)' }}>
+                        {proj.title} <span style={{ color: 'var(--blue)', fontWeight: 500 }}>| {proj.tech}</span>
                       </h3>
-                      <p style={{ color: 'var(--white-soft)', fontSize: '0.96rem', marginTop: '4px', lineHeight: 1.65 }}>• {proj.desc}</p>
+                      <p style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', marginTop: '4px', lineHeight: 1.65 }}>• {proj.desc}</p>
                     </div>
                   ))}
                 </div>
