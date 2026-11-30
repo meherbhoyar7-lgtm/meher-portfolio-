@@ -8,7 +8,7 @@ export const VERIFIED_PROFILES = {
     name: 'Meher Bhoyar',
     handle: 'meher-bhoyar-0947b0240',
     url: 'https://www.linkedin.com/in/meher-bhoyar-0947b0240/',
-    avatar: '/assets/meher-polo.jpg',
+    avatar: '/assets/meher-hero.jpg',
     location: 'Vijayawada, India',
     headline: 'B.Tech CSE (Honors) · KL University (9.73 CGPA)',
     summary:
@@ -45,7 +45,7 @@ export const VERIFIED_PROFILES = {
   leetcode: {
     username: 'realmeher',
     url: 'https://leetcode.com/u/realmeher/',
-    fallbackAvatar: '/assets/meher-polo.jpg',
+    fallbackAvatar: '/assets/meher-hero.jpg',
     manualVerifiedStats: {
       enabled: false,
       lastVerified: null,

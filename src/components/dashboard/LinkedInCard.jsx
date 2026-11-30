@@ -10,7 +10,7 @@ const LinkedInCard = ({ data, isLoading }) => {
   const name = data?.name || 'Meher Bhoyar';
   const headline = data?.headline || 'B.Tech CSE (Honors) · KL University (9.73 CGPA)';
   const location = data?.location || 'Vijayawada, India';
-  const avatar = data?.avatar || '/assets/meher-polo.jpg';
+  const avatar = data?.avatar || '/assets/meher-hero.jpg';
   const profileUrl = data?.profileUrl || 'https://www.linkedin.com/in/meher-bhoyar-0947b0240/';
   const highlights = data?.highlights || [];
   const hasCount = data?.connectionsAvailable && typeof data?.connections === 'number';
@@ -109,7 +109,7 @@ const LinkedInCard = ({ data, isLoading }) => {
                 height: '68px',
                 borderRadius: '50%',
                 objectFit: 'cover',
-                objectPosition: '50% 18%',
+                objectPosition: '46% 32%',
                 border: '2px solid rgba(10, 102, 194, 0.28)',
                 flexShrink: 0,
               }}

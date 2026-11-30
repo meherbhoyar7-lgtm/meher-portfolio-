@@ -4,7 +4,6 @@ import {
   useScroll,
   useTransform,
   useSpring,
-  useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion';
 import PortraitScene from './PortraitScene';
@@ -12,7 +11,6 @@ import MagneticButton from './MagneticButton';
 
 const CinematicHero = () => {
   const stageRef = useRef(null);
-  const scrollProgressRef = useRef(0);
   const prefersReduced = useReducedMotion();
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 860 : false
@@ -27,10 +25,6 @@ const CinematicHero = () => {
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ['start start', 'end end'],
-  });
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    scrollProgressRef.current = latest;
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -71,24 +65,17 @@ const CinematicHero = () => {
           minHeight: '100svh',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'flex-end',
+          justifyContent: 'center',
           overflow: 'hidden',
           background: 'var(--ivory)',
+          paddingTop: '92px',
           paddingBottom: '3.25rem',
+          gap: '1.75rem',
         }}
       >
-        <div style={{ position: 'absolute', inset: 0 }}>
-          <PortraitScene scrollProgressRef={scrollProgressRef} />
+        <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
+          <PortraitScene smoothProgress={smoothProgress} isMobile />
         </div>
-
-        {/* Soft Ivory scrim at bottom for crisp typography without hiding upper body */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to top, var(--ivory) 24%, rgba(246,243,236,0.78) 44%, transparent 66%)',
-          pointerEvents: 'none',
-          zIndex: 2,
-        }} />
 
         <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
           <motion.div
@@ -211,10 +198,8 @@ const CinematicHero = () => {
           ENGINEER · ML
         </motion.div>
 
-        {/* 3D Upper-Body Portrait + Metallic Sculpture Canvas */}
-        <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
-          <PortraitScene scrollProgressRef={scrollProgressRef} />
-        </div>
+        {/* 3D Perspective Studio Portrait */}
+        <PortraitScene smoothProgress={smoothProgress} isMobile={false} />
 
         {/* Scene 1: Editorial Left Composition on Warm Ivory */}
         <motion.div

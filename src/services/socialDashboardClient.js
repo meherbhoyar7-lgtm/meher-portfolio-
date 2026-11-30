@@ -1,6 +1,6 @@
 import { VERIFIED_PROFILES } from '../data/verifiedProfiles';
 
-const STORAGE_KEY = 'meher_social_dashboard_v1';
+const STORAGE_KEY = 'meher_social_dashboard_v2';
 const CLIENT_CACHE_TTL_MS = 10 * 60 * 1000;
 
 function readClientCache() {
