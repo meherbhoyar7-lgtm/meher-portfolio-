@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { Search, Home, FileText, Briefcase, Mail, Moon, Sun, X } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { Search, Home, User, Layers, Cpu, Award, GitBranch, Mail, FileText, BookOpen, X } from 'lucide-react';
 
-const CommandPalette = ({ isDark, toggleTheme }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const CommandPalette = ({ isOpen, setIsOpen }) => {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
@@ -20,17 +20,34 @@ const CommandPalette = ({ isDark, toggleTheme }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [setIsOpen]);
+
+  const jumpToSection = (hash) => {
+    setIsOpen(false);
+    if (location.pathname === '/') {
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  };
 
   const commands = [
-    { name: 'Home', icon: <Home size={18} />, action: () => { navigate('/'); setIsOpen(false); } },
-    { name: 'Resume', icon: <FileText size={18} />, action: () => { navigate('/resume'); setIsOpen(false); } },
-    { name: 'Blog', icon: <Briefcase size={18} />, action: () => { navigate('/blog'); setIsOpen(false); } },
-    { name: 'Contact', icon: <Mail size={18} />, action: () => { navigate('/contact'); setIsOpen(false); } },
-    { name: 'Toggle Theme', icon: isDark ? <Sun size={18} /> : <Moon size={18} />, action: () => { toggleTheme(); setIsOpen(false); } },
+    { name: 'Hero · Opening Scene', icon: <Home size={16} />, action: () => jumpToSection('#top') },
+    { name: 'About · Identity & Story', icon: <User size={16} />, action: () => jumpToSection('#about') },
+    { name: 'Experience & Leadership', icon: <Layers size={16} />, action: () => jumpToSection('#experience') },
+    { name: 'Skills · Interactive Architecture', icon: <Cpu size={16} />, action: () => jumpToSection('#skills') },
+    { name: 'Projects · 3D Showcase', icon: <Layers size={16} />, action: () => jumpToSection('#work') },
+    { name: 'Hackathons & Certifications', icon: <Award size={16} />, action: () => jumpToSection('#achievements') },
+    { name: 'GitHub Telemetry', icon: <GitBranch size={16} />, action: () => jumpToSection('#github') },
+    { name: 'Contact & Closing Scene', icon: <Mail size={16} />, action: () => jumpToSection('#contact') },
+    { name: 'View Full Resume', icon: <FileText size={16} />, action: () => { navigate('/resume'); setIsOpen(false); } },
+    { name: 'Blog & Insights', icon: <BookOpen size={16} />, action: () => { navigate('/blog'); setIsOpen(false); } },
   ];
 
-  const filteredCommands = commands.filter((cmd) =>
+  const filtered = commands.filter((cmd) =>
     cmd.name.toLowerCase().includes(query.toLowerCase())
   );
 
@@ -41,84 +58,94 @@ const CommandPalette = ({ isDark, toggleTheme }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          onClick={() => setIsOpen(false)}
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0,0,0,0.5)',
-            backdropFilter: 'blur(4px)',
-            zIndex: 99999,
+            background: 'rgba(5,5,7,0.75)',
+            backdropFilter: 'blur(8px)',
+            zIndex: 99990,
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'center',
-            paddingTop: '15vh'
+            paddingTop: '14vh',
+            paddingLeft: '16px',
+            paddingRight: '16px',
           }}
-          onClick={() => setIsOpen(false)}
         >
           <motion.div
-            initial={{ scale: 0.95, y: -20 }}
+            initial={{ scale: 0.96, y: -16 }}
             animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.95, y: -20 }}
+            exit={{ scale: 0.96, y: -16 }}
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              maxWidth: '500px',
-              background: 'var(--bg-black-2)',
-              border: '1px solid var(--line-light)',
-              borderRadius: '12px',
+              maxWidth: '520px',
+              background: 'var(--black-2)',
+              border: '1px solid var(--line-hover)',
+              borderRadius: '18px',
               overflow: 'hidden',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+              boxShadow: '0 30px 70px rgba(0,0,0,0.7)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', padding: '16px', borderBottom: '1px solid var(--line-dark)' }}>
-              <Search size={20} color="var(--soft)" />
+            <div style={{ display: 'flex', alignItems: 'center', padding: '16px 18px', borderBottom: '1px solid var(--line)' }}>
+              <Search size={18} color="var(--white-muted)" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command or search..."
+                placeholder="Jump to section or page…"
                 style={{
                   flex: 1,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: 'var(--bg-white)',
-                  fontSize: '16px',
+                  color: 'var(--white)',
+                  fontSize: '15px',
                   marginLeft: '12px',
-                  fontFamily: 'var(--font-sans)'
+                  fontFamily: 'var(--font-sans)',
                 }}
               />
-              <button onClick={() => setIsOpen(false)} style={{ background: 'transparent', border: 'none', color: 'var(--soft)', cursor: 'pointer' }}>
-                <X size={20} />
+              <button
+                onClick={() => setIsOpen(false)}
+                aria-label="Close palette"
+                style={{ background: 'transparent', border: 'none', color: 'var(--white-muted)', cursor: 'pointer', display: 'flex' }}
+              >
+                <X size={18} />
               </button>
             </div>
-            
-            <div style={{ maxHeight: '300px', overflowY: 'auto', padding: '8px' }}>
-              {filteredCommands.length === 0 ? (
-                <div style={{ padding: '20px', textAlign: 'center', color: 'var(--soft)' }}>No results found.</div>
+
+            <div style={{ maxHeight: '340px', overflowY: 'auto', padding: '8px' }}>
+              {filtered.length === 0 ? (
+                <div style={{ padding: '24px', textAlign: 'center', color: 'var(--white-muted)', fontSize: '14px' }}>
+                  No matching destination.
+                </div>
               ) : (
-                filteredCommands.map((cmd, index) => (
+                filtered.map((cmd) => (
                   <button
-                    key={index}
+                    key={cmd.name}
                     onClick={cmd.action}
+                    data-cursor="Jump"
                     style={{
                       width: '100%',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '12px',
-                      padding: '12px 16px',
+                      padding: '11px 14px',
                       background: 'transparent',
                       border: 'none',
-                      color: 'var(--bg-white)',
+                      color: 'var(--white)',
                       cursor: 'pointer',
-                      borderRadius: '8px',
+                      borderRadius: '10px',
                       textAlign: 'left',
                       fontFamily: 'var(--font-sans)',
-                      fontSize: '15px'
+                      fontSize: '14px',
+                      transition: 'background 0.2s',
                     }}
-                    onMouseOver={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                    onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(124,108,246,0.12)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                   >
-                    <span style={{ color: 'var(--soft)' }}>{cmd.icon}</span>
+                    <span style={{ color: 'var(--accent-bright)', display: 'flex' }}>{cmd.icon}</span>
                     {cmd.name}
                   </button>
                 ))

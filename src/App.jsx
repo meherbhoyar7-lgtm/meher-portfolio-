@@ -1,15 +1,13 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
-import './styles/global.css';
+import React, { useState, lazy, Suspense } from 'react';
+import './styles/cinematic.css';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import Cursor from './components/Cursor';
-import Navbar from './components/Navbar';
-import Preloader from './components/Preloader';
-import ScrollProgress from './components/ScrollProgress';
+import CinematicCursor from './components/cinematic/CinematicCursor';
+import CinematicNav from './components/cinematic/CinematicNav';
+import CinematicPreloader from './components/cinematic/CinematicPreloader';
+import CinematicScrollProgress from './components/cinematic/CinematicScrollProgress';
 import CommandPalette from './components/CommandPalette';
-import SpotifyWidget from './components/SpotifyWidget';
 
-// Code-split pages for faster initial load
 const Home = lazy(() => import('./pages/Home'));
 const Contact = lazy(() => import('./pages/Contact'));
 const ResumePage = lazy(() => import('./pages/ResumePage'));
@@ -19,50 +17,37 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 import './i18n';
 
 const RouteFallback = () => (
-  <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+  <div style={{
+    minHeight: '100vh',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'var(--black)',
+  }}>
     <div style={{
-      width: '40px',
-      height: '40px',
+      width: '32px',
+      height: '32px',
       borderRadius: '50%',
-      border: '3px solid rgba(255,255,255,0.1)',
-      borderTopColor: 'var(--cyan)',
-      animation: 'spin 0.8s linear infinite'
+      border: '2px solid rgba(255,255,255,0.08)',
+      borderTopColor: 'var(--accent)',
+      animation: 'spin 0.8s linear infinite',
     }} />
   </div>
 );
 
 const App = () => {
   const location = useLocation();
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') === 'dark' ||
-        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => setIsDark(!isDark);
+  const [preloaderDone, setPreloaderDone] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   return (
     <>
-      <Preloader />
-      <ScrollProgress />
-      <CommandPalette isDark={isDark} toggleTheme={toggleTheme} />
-      <SpotifyWidget />
-      <Cursor />
-      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+      <div className="cinematic-grain" aria-hidden="true" />
+      {!preloaderDone && <CinematicPreloader onComplete={() => setPreloaderDone(true)} />}
+      <CinematicScrollProgress />
+      <CinematicCursor />
+      <CinematicNav onOpenPalette={() => setPaletteOpen(true)} />
+      <CommandPalette isOpen={paletteOpen} setIsOpen={setPaletteOpen} />
       <Suspense fallback={<RouteFallback />}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>

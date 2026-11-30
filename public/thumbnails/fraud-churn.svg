@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0a1e"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg5)" rx="12"/>
+  <!-- Left panel: Fraud Detection -->
+  <rect x="30" y="25" width="260" height="290" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+  <text x="100" y="55" fill="rgba(139,92,246,0.8)" font-size="13" font-family="sans-serif" font-weight="bold">🔍 Fraud Detection</text>
+  <!-- Network graph nodes -->
+  <circle cx="120" cy="130" r="18" fill="rgba(139,92,246,0.2)" stroke="rgba(139,92,246,0.5)" stroke-width="1.5"/>
+  <text x="114" y="134" fill="rgba(139,92,246,0.8)" font-size="10" font-family="sans-serif">$$$</text>
+  <circle cx="200" cy="100" r="12" fill="rgba(125,211,252,0.2)" stroke="rgba(125,211,252,0.4)" stroke-width="1"/>
+  <circle cx="80" cy="180" r="10" fill="rgba(125,211,252,0.15)" stroke="rgba(125,211,252,0.3)" stroke-width="1"/>
+  <circle cx="180" cy="175" r="14" fill="rgba(245,100,100,0.2)" stroke="rgba(245,100,100,0.5)" stroke-width="1.5"/>
+  <text x="173" y="179" fill="rgba(245,100,100,0.8)" font-size="9" font-family="sans-serif">⚠</text>
+  <circle cx="240" cy="155" r="9" fill="rgba(125,211,252,0.15)" stroke="rgba(125,211,252,0.3)" stroke-width="1"/>
+  <circle cx="100" cy="100" r="8" fill="rgba(200,255,92,0.15)" stroke="rgba(200,255,92,0.3)" stroke-width="1"/>
+  <!-- Connection lines -->
+  <line x1="120" y1="130" x2="200" y2="100" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+  <line x1="120" y1="130" x2="80" y2="180" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+  <line x1="120" y1="130" x2="180" y2="175" stroke="rgba(245,100,100,0.35)" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="180" y1="175" x2="240" y2="155" stroke="rgba(245,100,100,0.25)" stroke-width="1"/>
+  <line x1="120" y1="130" x2="100" y2="100" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>
+  <!-- Fraud stats -->
+  <rect x="50" y="215" width="100" height="35" rx="6" fill="rgba(200,255,92,0.08)"/>
+  <text x="62" y="230" fill="rgba(255,255,255,0.4)" font-size="8" font-family="sans-serif">Legitimate</text>
+  <text x="65" y="244" fill="#c8ff5c" font-size="12" font-family="sans-serif" font-weight="bold">98.2%</text>
+  <rect x="165" y="215" width="100" height="35" rx="6" fill="rgba(245,100,100,0.1)"/>
+  <text x="185" y="230" fill="rgba(255,255,255,0.4)" font-size="8" font-family="sans-serif">Fraud</text>
+  <text x="185" y="244" fill="rgba(245,100,100,0.7)" font-size="12" font-family="sans-serif" font-weight="bold">1.8%</text>
+  <!-- ROC curve mini -->
+  <rect x="50" y="260" width="215" height="40" rx="6" fill="rgba(255,255,255,0.02)"/>
+  <text x="60" y="275" fill="rgba(255,255,255,0.3)" font-size="8" font-family="sans-serif">AUC-ROC</text>
+  <text x="120" y="275" fill="rgba(139,92,246,0.7)" font-size="10" font-family="sans-serif" font-weight="bold">0.974</text>
+  <!-- Right panel: Churn Prediction -->
+  <rect x="310" y="25" width="260" height="290" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(125,211,252,0.2)" stroke-width="1"/>
+  <text x="370" y="55" fill="rgba(125,211,252,0.8)" font-size="13" font-family="sans-serif" font-weight="bold">📉 Churn Prediction</text>
+  <!-- Donut chart -->
+  <circle cx="440" cy="130" r="45" fill="none" stroke="rgba(125,211,252,0.15)" stroke-width="14"/>
+  <circle cx="440" cy="130" r="45" fill="none" stroke="rgba(125,211,252,0.5)" stroke-width="14" stroke-dasharray="200 83" stroke-dashoffset="0" transform="rotate(-90 440 130)"/>
+  <circle cx="440" cy="130" r="45" fill="none" stroke="rgba(245,182,98,0.5)" stroke-width="14" stroke-dasharray="83 200" stroke-dashoffset="-200" transform="rotate(-90 440 130)"/>
+  <text x="422" y="127" fill="rgba(255,255,255,0.6)" font-size="10" font-family="sans-serif">Churn</text>
+  <text x="422" y="142" fill="#7dd3fc" font-size="14" font-family="sans-serif" font-weight="bold">26.4%</text>
+  <!-- Feature importance bars -->
+  <text x="330" y="205" fill="rgba(255,255,255,0.4)" font-size="9" font-family="sans-serif">Top Features</text>
+  <text x="330" y="225" fill="rgba(255,255,255,0.35)" font-size="8" font-family="sans-serif">Tenure</text>
+  <rect x="390" y="218" width="150" height="7" rx="3" fill="rgba(255,255,255,0.05)"/>
+  <rect x="390" y="218" width="140" height="7" rx="3" fill="rgba(125,211,252,0.4)"/>
+  <text x="330" y="245" fill="rgba(255,255,255,0.35)" font-size="8" font-family="sans-serif">Contract</text>
+  <rect x="390" y="238" width="150" height="7" rx="3" fill="rgba(255,255,255,0.05)"/>
+  <rect x="390" y="238" width="120" height="7" rx="3" fill="rgba(139,92,246,0.4)"/>
+  <text x="330" y="265" fill="rgba(255,255,255,0.35)" font-size="8" font-family="sans-serif">Charges</text>
+  <rect x="390" y="258" width="150" height="7" rx="3" fill="rgba(255,255,255,0.05)"/>
+  <rect x="390" y="258" width="95" height="7" rx="3" fill="rgba(245,182,98,0.4)"/>
+  <text x="330" y="285" fill="rgba(255,255,255,0.35)" font-size="8" font-family="sans-serif">Support</text>
+  <rect x="390" y="278" width="150" height="7" rx="3" fill="rgba(255,255,255,0.05)"/>
+  <rect x="390" y="278" width="75" height="7" rx="3" fill="rgba(200,255,92,0.35)"/>
+  <!-- F1 score -->
+  <rect x="330" y="295" width="215" height="15" rx="4" fill="rgba(255,255,255,0.02)"/>
+  <text x="340" y="306" fill="rgba(255,255,255,0.3)" font-size="8" font-family="sans-serif">F1-Score: </text>
+  <text x="395" y="306" fill="rgba(200,255,92,0.7)" font-size="9" font-family="sans-serif" font-weight="bold">0.91</text>
+</svg>

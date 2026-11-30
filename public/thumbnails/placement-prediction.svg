@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1008"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="line3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f5b662"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg3)" rx="12"/>
+  <!-- Scatter plot area -->
+  <rect x="50" y="30" width="500" height="240" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(245,182,98,0.12)" stroke-width="1"/>
+  <!-- Axis -->
+  <line x1="90" y1="240" x2="520" y2="240" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <line x1="90" y1="50" x2="90" y2="240" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="280" y="262" fill="rgba(255,255,255,0.35)" font-size="10" font-family="sans-serif">CGPA →</text>
+  <text x="60" y="150" fill="rgba(255,255,255,0.35)" font-size="10" font-family="sans-serif" transform="rotate(-90,60,150)">Placement %</text>
+  <!-- Decision boundary line -->
+  <line x1="120" y1="220" x2="500" y2="70" stroke="rgba(245,182,98,0.5)" stroke-width="2" stroke-dasharray="8,4"/>
+  <!-- Placed dots (green-ish) -->
+  <circle cx="420" cy="90" r="7" fill="rgba(200,255,92,0.6)" stroke="rgba(200,255,92,0.3)" stroke-width="1"/>
+  <circle cx="380" cy="105" r="6" fill="rgba(200,255,92,0.5)"/>
+  <circle cx="450" cy="80" r="5" fill="rgba(200,255,92,0.7)"/>
+  <circle cx="350" cy="120" r="7" fill="rgba(200,255,92,0.5)"/>
+  <circle cx="400" cy="95" r="5" fill="rgba(200,255,92,0.6)"/>
+  <circle cx="470" cy="75" r="6" fill="rgba(200,255,92,0.6)"/>
+  <circle cx="330" cy="130" r="5" fill="rgba(200,255,92,0.45)"/>
+  <circle cx="490" cy="65" r="7" fill="rgba(200,255,92,0.7)"/>
+  <circle cx="360" cy="115" r="6" fill="rgba(200,255,92,0.5)"/>
+  <circle cx="440" cy="85" r="5" fill="rgba(200,255,92,0.6)"/>
+  <!-- Not placed dots (orange-ish) -->
+  <circle cx="150" cy="200" r="6" fill="rgba(245,182,98,0.6)"/>
+  <circle cx="180" cy="190" r="7" fill="rgba(245,182,98,0.5)"/>
+  <circle cx="130" cy="215" r="5" fill="rgba(245,182,98,0.7)"/>
+  <circle cx="200" cy="185" r="6" fill="rgba(245,182,98,0.5)"/>
+  <circle cx="160" cy="210" r="5" fill="rgba(245,182,98,0.6)"/>
+  <circle cx="220" cy="175" r="7" fill="rgba(245,182,98,0.45)"/>
+  <circle cx="140" cy="225" r="6" fill="rgba(245,182,98,0.6)"/>
+  <circle cx="250" cy="160" r="5" fill="rgba(245,182,98,0.5)"/>
+  <!-- Overlapping zone -->
+  <circle cx="280" cy="150" r="6" fill="rgba(200,255,92,0.4)"/>
+  <circle cx="260" cy="165" r="5" fill="rgba(245,182,98,0.4)"/>
+  <circle cx="300" cy="140" r="6" fill="rgba(200,255,92,0.35)"/>
+  <!-- Legend -->
+  <rect x="50" y="285" width="500" height="40" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <circle cx="160" cy="307" r="6" fill="rgba(200,255,92,0.6)"/>
+  <text x="175" y="311" fill="rgba(255,255,255,0.5)" font-size="11" font-family="sans-serif">Placed</text>
+  <circle cx="330" cy="307" r="6" fill="rgba(245,182,98,0.6)"/>
+  <text x="345" y="311" fill="rgba(255,255,255,0.5)" font-size="11" font-family="sans-serif">Not Placed</text>
+  <!-- Accuracy badge -->
+  <rect x="420" y="290" width="100" height="28" rx="14" fill="rgba(200,255,92,0.12)" stroke="rgba(200,255,92,0.3)" stroke-width="1"/>
+  <text x="440" y="309" fill="#c8ff5c" font-size="12" font-family="sans-serif" font-weight="bold">Acc: 89.2%</text>
+</svg>

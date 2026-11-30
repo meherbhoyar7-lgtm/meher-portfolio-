@@ -1,25 +1,27 @@
 import React from 'react';
-import Hero from '../components/Hero';
-import About from '../components/About';
-import Experience from '../components/Experience';
-import SkillsMatrix from '../components/SkillsMatrix';
-import Hackathons from '../components/Hackathons';
-import ProjectsGrid from '../components/ProjectsGrid';
-import Testimonials from '../components/Testimonials';
-import GithubStats from '../components/GithubStats';
 import PageWrapper from '../components/PageWrapper';
+import CinematicHero from '../components/cinematic/CinematicHero';
+import CinematicAbout from '../components/cinematic/CinematicAbout';
+import CinematicExperience from '../components/cinematic/CinematicExperience';
+import CinematicSkills from '../components/cinematic/CinematicSkills';
+import CinematicProjects from '../components/cinematic/CinematicProjects';
+import CinematicAchievements from '../components/cinematic/CinematicAchievements';
+import CinematicGithub from '../components/cinematic/CinematicGithub';
+import CinematicContact from '../components/cinematic/CinematicContact';
 
 const Home = () => {
   return (
     <PageWrapper>
-      <Hero />
-      <About />
-      <GithubStats />
-      <Experience />
-      <SkillsMatrix />
-      <Hackathons />
-      <ProjectsGrid />
-      <Testimonials />
+      <main>
+        <CinematicHero />
+        <CinematicAbout />
+        <CinematicExperience />
+        <CinematicSkills />
+        <CinematicProjects />
+        <CinematicAchievements />
+        <CinematicGithub />
+        <CinematicContact />
+      </main>
     </PageWrapper>
   );
 };

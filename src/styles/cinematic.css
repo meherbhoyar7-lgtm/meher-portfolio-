@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ═══════════════════════════════════════════════════
+   CINEMATIC PORTFOLIO — Unified Design System
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* Palette: Obsidian, Charcoal, Silver, Restrained Electric Violet/Indigo */
+  --black: #050507;
+  --black-2: #0a0a0f;
+  --black-3: #12121a;
+  --white: #f4f4f6;
+  --white-soft: rgba(244, 244, 246, 0.62);
+  --white-muted: rgba(244, 244, 246, 0.36);
+
+  --accent: #7c6cf6;
+  --accent-bright: #9b8cff;
+  --accent-blue: #60a5fa;
+  --accent-soft: rgba(124, 108, 246, 0.14);
+  --accent-glow: rgba(124, 108, 246, 0.38);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hover: rgba(255, 255, 255, 0.18);
+
+  /* Compatibility aliases for sub-routes */
+  --bg-black: var(--black);
+  --bg-black-2: var(--black-2);
+  --bg-white: var(--white);
+  --ink: var(--black);
+  --soft: var(--white-soft);
+  --line-dark: var(--line);
+  --cyan: var(--accent-blue);
+  --violet: var(--accent);
+  --magenta: var(--accent-bright);
+  --lime: #a3e635;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Timing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Spacing */
+  --section-pad: clamp(88px, 11vh, 150px);
+  --content-max: 1240px;
+  --side-pad: clamp(20px, 5vw, 72px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--black);
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Subtle architectural film grain across background */
+.cinematic-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* ── Typography ────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.display-xl {
+  font-size: clamp(3rem, 8.5vw, 7.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.display-lg {
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.display-md {
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.text-gradient {
+  background: linear-gradient(125deg, #ffffff 0%, var(--accent-bright) 52%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Layout ────────────────────────────────────── */
+
+.section-container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+}
+
+.cinematic-section {
+  position: relative;
+  padding: var(--section-pad) 0;
+  overflow: clip;
+}
+
+.hairline-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-hover), transparent);
+}
+
+/* ── Badge ─────────────────────────────────────── */
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-soft);
+  margin-bottom: 1.5rem;
+}
+
+.section-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ── Buttons ───────────────────────────────────── */
+
+.btn-primary,
+.btn-solid-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  border: 1px solid var(--white);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), background 0.3s;
+}
+
+.btn-primary:hover,
+.btn-solid-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost,
+.btn-glass-border {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--white);
+  font-weight: 500;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  border: 1px solid var(--line-hover);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.btn-ghost:hover,
+.btn-glass-border:hover {
+  background: rgba(124, 108, 246, 0.1);
+  border-color: rgba(124, 108, 246, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Hide native cursor only when custom cursor is active on desktop */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 108, 246, 0.45);
+}
+
+/* ── Reduced Motion ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Responsive Helpers ────────────────────────── */
+
+@media (max-width: 860px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .hero-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .projects-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .skills-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 861px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ── Keyframes ─────────────────────────────────── */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
